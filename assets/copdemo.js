@@ -8,12 +8,15 @@
   var BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^/]*$/, '') : 'assets/';
   var SIGN_AT = 70, COP_AT = 205;
 
-  function tpl() {
-    return '' +
-      '<div class="cop-top"><div class="cop-seg" role="group" aria-label="Cruise mode">' +
-      '<button type="button" data-m="off" aria-pressed="false">Adaptive Cruise</button>' +
-      '<button type="button" data-m="auto" aria-pressed="true">Intelligent Cruise, Auto</button></div>' +
-      '<div class="cop-btns"><button type="button" class="cop-btn cop-res" disabled>RES</button><button type="button" class="cop-btn cop-play">Play</button></div></div>' +
+  function tpl(fixed) {
+    var top = fixed
+      ? '<div class="cop-top"><p class="cop-title"><span class="cop-k">' + (fixed === 'off' ? 'Today' : 'This project') + '</span>' + (fixed === 'off' ? 'Adaptive Cruise' : 'Intelligent Cruise Control, Auto mode') + '</p>' +
+        '<div class="cop-btns">' + (fixed === 'auto' ? '<button type="button" class="cop-btn cop-res" disabled>RES</button>' : '<button type="button" class="cop-btn cop-res" disabled hidden>RES</button>') + '<button type="button" class="cop-btn cop-play">Play</button></div></div>'
+      : '<div class="cop-top"><div class="cop-seg" role="group" aria-label="Cruise mode">' +
+        '<button type="button" data-m="off" aria-pressed="false">Adaptive Cruise</button>' +
+        '<button type="button" data-m="auto" aria-pressed="true">Intelligent Cruise, Auto</button></div>' +
+        '<div class="cop-btns"><button type="button" class="cop-btn cop-res" disabled>RES</button><button type="button" class="cop-btn cop-play">Play</button></div></div>';
+    return '' + top +
       '<div class="cop-scene"><svg viewBox="0 -40 800 250" role="img" aria-label="Side view of a road. A speed sign drops the limit from 70 to 50, and a police car waits on the shoulder.">' +
       '<rect y="-40" width="800" height="250" fill="#0D0E09"/><rect y="-40" width="800" height="116" fill="#15170f"/>' +
       '<rect class="cop-glow" y="-40" width="800" height="250"/>' +
@@ -34,7 +37,9 @@
 
   function mount(root) {
     if (root.classList.contains('cop')) return;
-    root.classList.add('cop'); root.innerHTML = tpl();
+    var fixed = root.getAttribute('data-copdemo'); fixed = (fixed === 'off' || fixed === 'auto') ? fixed : '';
+    var pair = root.closest('.cop-pair');
+    root.classList.add('cop'); if (fixed) root.classList.add('cop--fixed'); root.innerHTML = tpl(fixed);
     var q = function (s) { return root.querySelector(s); };
     var lane = q('.cop-lane'), sign = q('.cop-sign-g'), cop = q('.cop-cop'), radar = q('.cop-radar'), radarT = q('.cop-radar-t');
     var toast = q('.cop-toast'), lim = q('.cop-lim'), spd = q('.cop-spd'), setv = q('.cop-setv'), say = q('.cop-say');
@@ -91,7 +96,8 @@
     }
     function play() { reset(); S.running = true; playB.textContent = 'Replay'; last = performance.now(); raf = requestAnimationFrame(step); }
 
-    root.dataset.mode = 'auto';
+    root.dataset.mode = fixed || 'auto';
+    root.addEventListener('cop-play', function () { play(); });
     root.querySelectorAll('[data-m]').forEach(function (b) {
       b.addEventListener('click', function () {
         root.dataset.mode = b.dataset.m;
@@ -106,12 +112,22 @@
     });
     playB.addEventListener('click', play);
     reset();
-    if (!reduce && 'IntersectionObserver' in window) {
+    if (!pair && !reduce && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(play, 500); } }, { threshold: 0.5 });
       io.observe(root);
     }
   }
-  window.initCopDemo = function (scope) { (scope || document).querySelectorAll('[data-copdemo]').forEach(mount); };
+  function pairUp(el) {
+    if (el.dataset.copPaired) return; el.dataset.copPaired = '1';
+    var roots = [].slice.call(el.querySelectorAll('.cop'));
+    var go = function () { roots.forEach(function (r) { r.dispatchEvent(new Event('cop-play')); }); };
+    el.querySelectorAll('[data-cop-replay]').forEach(function (b) { b.addEventListener('click', go); });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 400); } }, { threshold: 0.45 });
+      io.observe(el);
+    }
+  }
+  window.initCopDemo = function (scope) { (scope || document).querySelectorAll('[data-copdemo]').forEach(mount); (scope || document).querySelectorAll('.cop-pair').forEach(pairUp); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.initCopDemo(); });
   else window.initCopDemo();
 })();

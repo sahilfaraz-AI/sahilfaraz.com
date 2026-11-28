@@ -54,3 +54,19 @@
 .cop-panel .cop-lim{order:2}
 .cop-toast{top:auto;bottom:12px;transform:translateY(6px)}
 .cop-toast.on{transform:none}
+
+/* V21: side by side, Adaptive Cruise and Intelligent Cruise in Auto mode */
+.cop-title{margin:0;display:grid;gap:4px;font:700 16px/1.2 "Switzer",sans-serif;color:var(--c-ink)}
+.cop-title .cop-k{font:500 11px/1 "Tabular",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c-ink3)}
+.cop[data-copdemo="auto"] .cop-title .cop-k{color:var(--c-green)}
+.cop-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cop-pair .cop{height:100%;align-content:start}
+.cop-pair .cop-row{grid-template-columns:1fr}
+.cop-pair .cop-hud{min-height:132px}
+.cop-pair .cop-say{min-height:86px;align-content:start}
+.cop-pair .cop-play,.cop-pair .cop-note{display:none}
+.cop-pair-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.cop-pair-bar p{margin:0;font-size:13px;color:#A3A296}
+.cop-pair-bar button{appearance:none;border:1px solid rgba(244,243,232,.16);background:transparent;color:#F4F3E8;font:500 12px/1 "Tabular",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.cop-pair-bar button:hover{border-color:#A3A296}
+@media (max-width:820px){.cop-pair{grid-template-columns:1fr}}
