@@ -1259,9 +1259,14 @@ main>section{display:flow-root}
 }
 
 /* chapter break */
-.ch-tread{position:relative;height:clamp(110px,26vw,380px);background:linear-gradient(var(--from) 50%,var(--to) 50%);overflow:hidden}
-.ct-ink{position:absolute;inset:0;background:var(--ink);opacity:.9;-webkit-mask:url(assets/icc/tread-mask.webp) center/100% 100% no-repeat;mask:url(assets/icc/tread-mask.webp) center/100% 100% no-repeat}
-.ct-flip .ct-ink{transform:scaleX(-1)}
+.ch-tread{position:relative;z-index:3;height:clamp(60px,8.5vw,124px);background:linear-gradient(var(--from) 50%,var(--to) 50%);pointer-events:none}
+.ct-ink,.ct-splat{position:absolute;left:0;right:0;background:var(--ink)}
+.ct-ink{top:0;bottom:0;opacity:.92;-webkit-mask:url(assets/icc/tread-band.webp) center/100% 100% no-repeat;mask:url(assets/icc/tread-band.webp) center/100% 100% no-repeat}
+.ct-splat{top:-48%;bottom:-62%;opacity:.85;-webkit-mask:url(assets/icc/tread-splat.webp) center/100% 100% no-repeat;mask:url(assets/icc/tread-splat.webp) center/100% 100% no-repeat}
+.ct-flip .ct-ink,.ct-flip .ct-splat,.ct-flip .ct-fx{transform:scaleX(-1)}
+.ct-fx{position:absolute;inset:0;overflow:visible}
+.ct-fx i{position:absolute;display:block;border-radius:50%;background:var(--ink)}
+.ct-fx b{position:absolute;top:8%;bottom:8%;width:9%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35));filter:blur(6px);opacity:0}
 
 /* headings and text measure: one left edge, readable line lengths */
 .sub-h{max-width:34ch}
@@ -1501,7 +1506,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <ol class="trail-list"><li><i>1</i><b>The question</b><span>What happens when the limit is wrong?</span></li><li><i>2</i><b>The problem</b><span>A 15 mph drop on the team’s commute</span></li><li><i>3</i><b>Alignment</b><span>Prioritization, review, logic and flow</span></li><li><i>4</i><b>Validate</b><span>Simulator study, then DCAS</span></li><li><i>5</i><b>What's next</b><span>No popups on the next architecture</span></li></ol>
   </div>
 </section>
-<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-ink"></span></div>
+<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 1 · THE QUESTION -->
 <section id="question" data-group="question" class="ch-open">
   <div class="wrap">
@@ -1599,7 +1604,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       </dl></div></details>
   </div>
 </section>
-<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-ink"></span></div>
+<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 2 · THE PROBLEM -->
 <section id="problem" data-group="problem" class="ch-open">
   <div class="wrap">
@@ -1633,7 +1638,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <div class="hmw" data-r><span class="mono">How might we</span><p>How might we let drivers return to their previous speed without new hardware, a cluster redesign, or annoying existing ACC drivers?</p></div>
   </div>
 </section>
-<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-ink"></span></div>
+<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 3 · ALIGNMENT -->
 <section id="alignment" data-group="alignment" class="ch-open">
   <div class="wrap">
@@ -1759,7 +1764,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     </div>
   </div>
 </section>
-<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-ink"></span></div>
+<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 4 · VALIDATE -->
 <section id="validate" data-group="validate" class="ch-open">
   <div class="wrap">
@@ -1837,7 +1842,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     </div>
   </div>
 </section>
-<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-ink"></span></div>
+<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 5 · WHAT'S NEXT -->
 <section id="next" data-group="next" class="ch-open">
   <div class="wrap">
@@ -1868,7 +1873,6 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     </ol>
   </div>
 </section>
-<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-ink"></span></div>
 <a class="nextproj tread-host" href="index.html#/codesigner" data-next><div class="wrap"><span class="np-k">Next case study</span><span class="np-t">CoDesigner</span><span class="np-d">An AI decision tool for HMI teams. Any feature, any design question, settled on evidence.</span></div><span class="tread-trail" aria-hidden="true"></span><span class="tread-tire" aria-hidden="true"><svg class="tread-wheel" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="31" fill="#0D0E09"/><g fill="#2A2D24"><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(0.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(20.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(40.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(60.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(80.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(100.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(120.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(140.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(160.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(180.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(200.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(220.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(240.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(260.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(280.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(300.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(320.0)"/><rect x="-3.2" y="-31" width="6.4" height="7" rx="1.2" transform="rotate(340.0)"/></g><circle r="22" fill="none" stroke="#2A2D24" stroke-width="2"/><circle r="17.5" fill="#C9C8BB"/><circle r="15.5" fill="#8E8D82"/><g fill="#0D0E09"><circle cx="0.00" cy="-10.00" r="2.3"/><circle cx="9.51" cy="-3.09" r="2.3"/><circle cx="5.88" cy="8.09" r="2.3"/><circle cx="-5.88" cy="8.09" r="2.3"/><circle cx="-9.51" cy="-3.09" r="2.3"/></g><circle r="4.2" fill="#EBFC72"/></svg></span></a>
 </main>
 <footer><div class="wrap">© Sahil Faraz. Cluster visuals are redrawn illustrations, not production graphics.</div></footer></div>
@@ -2289,10 +2293,20 @@ window.initExtras=function(){
       var list=[].slice.call(document.querySelectorAll('details.more')), o=!list.every(function(d){ return d.open; });
       list.forEach(function(d){ d.open=o; }); syncAll(); relayout(); T('expand_all', {open:o}); }); }); }
   syncAll();
-  /* chapter breaks: the tracks are laid down as you scroll past */
+  /* chapter breaks: a tyre rolls across, laying tread and flinging mud */
   if(window.gsap && window.ScrollTrigger && !reduce){
-    document.querySelectorAll('.ch-tread').forEach(function(t){ var r=t.querySelector('.ct-ink'); if(!r) return;
-      gsap.fromTo(r,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.2,ease:'power2.inOut',scrollTrigger:{trigger:t,start:'top 88%',once:true}}); });
+    document.querySelectorAll('.ch-tread').forEach(function(t){
+      var ink=t.querySelector('.ct-ink'), sp=t.querySelector('.ct-splat'), fx=t.querySelector('.ct-fx'); if(!ink||!sp||!fx) return;
+      var drops=[]; for(var n=0;n<26;n++){ var d=document.createElement('i'), r=2+Math.random()*6; d.style.width=d.style.height=r+'px'; d.style.left=(4+Math.random()*92)+'%'; d.style.top='50%'; fx.appendChild(d); drops.push(d); }
+      gsap.set(ink,{clipPath:'inset(0 100% 0 0)'}); gsap.set(sp,{clipPath:'inset(0 100% 0 0)',opacity:0});
+      gsap.set(drops,{opacity:0,scale:0});
+      var tl=gsap.timeline({paused:true});
+      tl.to(ink,{clipPath:'inset(0 0% 0 0)',duration:1.25,ease:'power1.inOut'},0)
+        .to(sp,{clipPath:'inset(0 0% 0 0)',opacity:.85,duration:1.25,ease:'power1.inOut'},.12);
+      drops.forEach(function(d){ var x=parseFloat(d.style.left)/100, at=.05+x*1.15, up=Math.random()<.5?-1:1;
+        tl.fromTo(d,{opacity:.95,scale:.3,y:0,x:0},{opacity:0,scale:1,y:up*(30+Math.random()*70),x:-(10+Math.random()*50),duration:.55+Math.random()*.4,ease:'power2.out'},at); });
+      ScrollTrigger.create({trigger:t,start:'top 85%',once:true,onEnter:function(){ tl.play(); }});
+    });
   }
 
   /* journey map: full size view */
