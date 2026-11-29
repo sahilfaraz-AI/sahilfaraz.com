@@ -1259,13 +1259,13 @@ main>section{display:flow-root}
 }
 
 /* chapter break */
-.ch-tread{position:relative;z-index:3;height:clamp(60px,8.5vw,124px);background:linear-gradient(var(--from) 50%,var(--to) 50%);pointer-events:none}
-.ct-ink,.ct-splat{position:absolute;left:0;right:0;background:var(--ink)}
-.ct-ink{top:0;bottom:0;opacity:.92;-webkit-mask:url(assets/icc/tread-band.webp) center/100% 100% no-repeat;mask:url(assets/icc/tread-band.webp) center/100% 100% no-repeat}
-.ct-splat{top:-48%;bottom:-62%;opacity:.85;-webkit-mask:url(assets/icc/tread-splat.webp) center/100% 100% no-repeat;mask:url(assets/icc/tread-splat.webp) center/100% 100% no-repeat}
-.ct-flip .ct-ink,.ct-flip .ct-splat,.ct-flip .ct-fx{transform:scaleX(-1)}
-.ct-fx{position:absolute;inset:0;overflow:visible}
-.ct-fx i{position:absolute;display:block;border-radius:50%;background:var(--ink)}
+.ch-tread{position:relative;z-index:3;height:clamp(30px,3.4vw,46px);background:linear-gradient(var(--from) 50%,var(--to) 50%);pointer-events:none;--tw:min(56%,calc(var(--th,46px)*8.12))}
+.ct-ink,.ct-splat,.ct-fx{position:absolute;left:6%;aspect-ratio:2169/267}
+.ct-ink{top:0;bottom:0;background:var(--ink);opacity:.5;-webkit-mask:url(assets/icc/tread-band.webp) center/100% 100% no-repeat,linear-gradient(90deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask:url(assets/icc/tread-band.webp) center/100% 100% no-repeat,linear-gradient(90deg,transparent,#000 22%);mask-composite:intersect}
+.ct-splat{top:-73%;bottom:-98.5%;aspect-ratio:2169/725;background:var(--ink);opacity:.3;-webkit-mask:url(assets/icc/tread-splat.webp) center/100% 100% no-repeat,linear-gradient(90deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask:url(assets/icc/tread-splat.webp) center/100% 100% no-repeat,linear-gradient(90deg,transparent,#000 22%);mask-composite:intersect}
+.ct-fx{top:0;bottom:0;overflow:visible}
+.ct-flip .ct-ink,.ct-flip .ct-splat,.ct-flip .ct-fx{left:auto;right:6%;transform:scaleX(-1)}
+.ct-fx i{position:absolute;display:block;border-radius:50%;background:var(--ink);opacity:0}
 .ct-fx b{position:absolute;top:8%;bottom:8%;width:9%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35));filter:blur(6px);opacity:0}
 
 /* headings and text measure: one left edge, readable line lengths */
@@ -1444,7 +1444,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 </header>
 
 <div id="case"><main>
-<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="question"><a href="#question">The question</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">The data</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The problem</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#need">The need</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#results">Results</a></li><li><a href="#released">Released</a></li><li><a href="#regulation">DCAS</a></li><li><a href="#road">On the road</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
+<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Industry landscape</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#need">The need</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#results">Results</a></li><li><a href="#released">Released</a></li><li><a href="#regulation">DCAS</a></li><li><a href="#road">On the road</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
 <!-- HERO -->
 <div class="hero hero--wide">
   <div class="wrap hero-grid hero-grid--one">
@@ -1500,17 +1500,17 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
         <path id="trPath" d="M0 205 C13.3 205.0 42.4 213.3 80 205 C117.6 196.7 177.1 155.0 226 155 C274.3 155.0 322.9 205.0 371 205 C420.0 205.0 468.6 155.0 517 155 C565.7 155.0 614.3 205.0 663 205 C711.4 205.0 760.0 155.0 809 155 C857.1 155.0 905.7 205.0 954 205 C1002.9 205.0 1062.4 163.3 1100 155 C1137.6 146.7 1166.7 155.0 1180 155" fill="none" stroke="none"/>
         <g id="trBase" class="tread-base"></g>
         <g id="trLit" class="tread-lit" clip-path="url(#trClip)"></g>
-        <g class="stop" data-x="0.1"><circle cx="118" cy="191" r="9"/><text class="n" x="118" y="249" text-anchor="middle">1</text><text class="t" x="118" y="271" text-anchor="middle">The question</text><text class="d" x="118" y="291" text-anchor="middle"><tspan x="118" dy="0">What happens when</tspan><tspan x="118" dy="18">the limit is wrong?</tspan></text></g><g class="stop" data-x="0.3"><circle cx="354" cy="203" r="9"/><text class="n" x="354" y="53" text-anchor="middle">2</text><text class="t" x="354" y="75" text-anchor="middle">The problem</text><text class="d" x="354" y="95" text-anchor="middle"><tspan x="354" dy="0">A 15 mph drop on</tspan><tspan x="354" dy="18">the team’s commute</tspan></text></g><g class="stop" data-x="0.5"><circle cx="590" cy="180" r="9"/><text class="n" x="590" y="249" text-anchor="middle">3</text><text class="t" x="590" y="271" text-anchor="middle">Alignment</text><text class="d" x="590" y="291" text-anchor="middle"><tspan x="590" dy="0">Prioritization, review,</tspan><tspan x="590" dy="18">logic and flow</tspan></text></g><g class="stop" data-x="0.7"><circle cx="826" cy="157" r="9"/><text class="n" x="826" y="53" text-anchor="middle">4</text><text class="t" x="826" y="75" text-anchor="middle">Validate</text><text class="d" x="826" y="95" text-anchor="middle"><tspan x="826" dy="0">Simulator study,</tspan><tspan x="826" dy="18">then DCAS</tspan></text></g><g class="stop" data-x="0.9"><circle cx="1062" cy="169" r="9"/><text class="n" x="1062" y="249" text-anchor="middle">5</text><text class="t" x="1062" y="271" text-anchor="middle">What's next</text><text class="d" x="1062" y="291" text-anchor="middle"><tspan x="1062" dy="0">No popups on the</tspan><tspan x="1062" dy="18">next architecture</tspan></text></g>
+        <g class="stop" data-x="0.1"><circle cx="118" cy="191" r="9"/><text class="n" x="118" y="249" text-anchor="middle">1</text><text class="t" x="118" y="271" text-anchor="middle">The problem space</text><text class="d" x="118" y="291" text-anchor="middle"><tspan x="118" dy="0">What happens when</tspan><tspan x="118" dy="18">the limit is wrong?</tspan></text></g><g class="stop" data-x="0.3"><circle cx="354" cy="203" r="9"/><text class="n" x="354" y="53" text-anchor="middle">2</text><text class="t" x="354" y="75" text-anchor="middle">The turning point</text><text class="d" x="354" y="95" text-anchor="middle"><tspan x="354" dy="0">A 15 mph drop on</tspan><tspan x="354" dy="18">the team’s commute</tspan></text></g><g class="stop" data-x="0.5"><circle cx="590" cy="180" r="9"/><text class="n" x="590" y="249" text-anchor="middle">3</text><text class="t" x="590" y="271" text-anchor="middle">Alignment</text><text class="d" x="590" y="291" text-anchor="middle"><tspan x="590" dy="0">Prioritization, review,</tspan><tspan x="590" dy="18">logic and flow</tspan></text></g><g class="stop" data-x="0.7"><circle cx="826" cy="157" r="9"/><text class="n" x="826" y="53" text-anchor="middle">4</text><text class="t" x="826" y="75" text-anchor="middle">Validate</text><text class="d" x="826" y="95" text-anchor="middle"><tspan x="826" dy="0">Simulator study,</tspan><tspan x="826" dy="18">then DCAS</tspan></text></g><g class="stop" data-x="0.9"><circle cx="1062" cy="169" r="9"/><text class="n" x="1062" y="249" text-anchor="middle">5</text><text class="t" x="1062" y="271" text-anchor="middle">What's next</text><text class="d" x="1062" y="291" text-anchor="middle"><tspan x="1062" dy="0">No popups on the</tspan><tspan x="1062" dy="18">next architecture</tspan></text></g>
       </svg>
     </div>
-    <ol class="trail-list"><li><i>1</i><b>The question</b><span>What happens when the limit is wrong?</span></li><li><i>2</i><b>The problem</b><span>A 15 mph drop on the team’s commute</span></li><li><i>3</i><b>Alignment</b><span>Prioritization, review, logic and flow</span></li><li><i>4</i><b>Validate</b><span>Simulator study, then DCAS</span></li><li><i>5</i><b>What's next</b><span>No popups on the next architecture</span></li></ol>
+    <ol class="trail-list"><li><i>1</i><b>The problem space</b><span>What happens when the limit is wrong?</span></li><li><i>2</i><b>The turning point</b><span>A 15 mph drop on the team’s commute</span></li><li><i>3</i><b>Alignment</b><span>Prioritization, review, logic and flow</span></li><li><i>4</i><b>Validate</b><span>Simulator study, then DCAS</span></li><li><i>5</i><b>What's next</b><span>No popups on the next architecture</span></li></ol>
   </div>
 </section>
 <div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
-<!-- 1 · THE QUESTION -->
+<!-- 1 · THE PROBLEM SPACE -->
 <section id="question" data-group="question" class="ch-open">
   <div class="wrap">
-    <div class="ch-head"><p class="mono ch-k" data-r>The question</p><h2 data-split class="ch-h">“What happens when the limit is wrong?”</h2></div>
+    <div class="ch-head"><p class="mono ch-k" data-r>The problem space</p><h2 data-split class="ch-h">“What happens when the limit is wrong?”</h2></div>
   </div>
 </section>
 
@@ -1554,7 +1554,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 
 <section id="data" data-group="question">
   <div class="wrap">
-    <h2 class="sub-h" data-r>The data</h2>
+    <h2 class="sub-h" data-r>Industry landscape</h2>
     <h3 class="sub-h3" data-r>How often the detected limit is wrong</h3>
     <p class="sub-lede" data-r>Traffic Sign Assist combines the front camera with map data to find the limit. Type approval allows some error, and cars tested on real roads land in the same range.</p>
     <div class="acc" data-r>
@@ -1605,10 +1605,10 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
   </div>
 </section>
 <div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
-<!-- 2 · THE PROBLEM -->
+<!-- 2 · THE TURNING POINT -->
 <section id="problem" data-group="problem" class="ch-open">
   <div class="wrap">
-    <div class="ch-head"><p class="mono ch-k" data-r>The problem</p><h2 data-split class="ch-h">A 15&nbsp;mph limit drop on the team’s commute</h2><p class="ch-lede" data-r>The team was ready to build the competitor’s design. I mapped it on a Detroit freeway most of us drive to the office, where the posted limit drops by 15&nbsp;mph and traffic keeps its speed. The map showed the problem nobody had planned for.</p></div>
+    <div class="ch-head"><p class="mono ch-k" data-r>The turning point</p><h2 data-split class="ch-h">A 15&nbsp;mph limit drop on the team’s commute</h2><p class="ch-lede" data-r>The team was ready to build the competitor’s design. I mapped it on a Detroit freeway most of us drive to the office, where the posted limit drops by 15&nbsp;mph and traffic keeps its speed. The map showed the problem nobody had planned for.</p></div>
   </div>
 </section>
 
@@ -1621,7 +1621,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     </figure>
     <div class="jm-bar"><p class="fine jm-hint">Scroll sideways to see the whole map.</p>
       <div class="jm-btns"><button type="button" class="jm-zoom" data-zoom="map"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg>View full size</button></div></div>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">The turning point</span><span class="more-h">Why this road changed the conversation</span></summary><div class="more-b">
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Why this road</span><span class="more-h">It changed the conversation</span></summary><div class="more-b">
       <p>Most of the team drives this stretch, so nobody had to imagine the scenario. Here the limit is correct and still unrealistic. Add detection errors, wrong on 1 in 10 to 1 in 4 limit changes in real-world tests, and a daily commuter meets this often.</p>
       <p>Until this map, the team was ready to proceed with the competitor's design. <a href="#road">See the same scenario in motion, with and without a way back</a>.</p></div></details><details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How I built the map</span><span class="more-h">Sources</span></summary><div class="more-b">
       <p>From J.D. Power verbatims, social listening, owner forums and video comments about competitors' intelligent cruise, set on a road the team knows. Thoughts on the map are paraphrased.</p></div></details>
@@ -2297,14 +2297,14 @@ window.initExtras=function(){
   if(window.gsap && window.ScrollTrigger && !reduce){
     document.querySelectorAll('.ch-tread').forEach(function(t){
       var ink=t.querySelector('.ct-ink'), sp=t.querySelector('.ct-splat'), fx=t.querySelector('.ct-fx'); if(!ink||!sp||!fx) return;
-      var drops=[]; for(var n=0;n<26;n++){ var d=document.createElement('i'), r=2+Math.random()*6; d.style.width=d.style.height=r+'px'; d.style.left=(4+Math.random()*92)+'%'; d.style.top='50%'; fx.appendChild(d); drops.push(d); }
+      var drops=[]; for(var n=0;n<10;n++){ var d=document.createElement('i'), r=1.5+Math.random()*2.5; d.style.width=d.style.height=r+'px'; d.style.left=(4+Math.random()*92)+'%'; d.style.top='50%'; fx.appendChild(d); drops.push(d); }
       gsap.set(ink,{clipPath:'inset(0 100% 0 0)'}); gsap.set(sp,{clipPath:'inset(0 100% 0 0)',opacity:0});
       gsap.set(drops,{opacity:0,scale:0});
       var tl=gsap.timeline({paused:true});
       tl.to(ink,{clipPath:'inset(0 0% 0 0)',duration:1.25,ease:'power1.inOut'},0)
-        .to(sp,{clipPath:'inset(0 0% 0 0)',opacity:.85,duration:1.25,ease:'power1.inOut'},.12);
+        .to(sp,{clipPath:'inset(0 0% 0 0)',opacity:.3,duration:1.25,ease:'power1.inOut'},.12);
       drops.forEach(function(d){ var x=parseFloat(d.style.left)/100, at=.05+x*1.15, up=Math.random()<.5?-1:1;
-        tl.fromTo(d,{opacity:.95,scale:.3,y:0,x:0},{opacity:0,scale:1,y:up*(30+Math.random()*70),x:-(10+Math.random()*50),duration:.55+Math.random()*.4,ease:'power2.out'},at); });
+        tl.fromTo(d,{opacity:.6,scale:.3,y:0,x:0},{opacity:0,scale:1,y:up*(10+Math.random()*24),x:-(6+Math.random()*24),duration:.5+Math.random()*.3,ease:'power2.out'},at); });
       ScrollTrigger.create({trigger:t,start:'top 85%',once:true,onEnter:function(){ tl.play(); }});
     });
   }
