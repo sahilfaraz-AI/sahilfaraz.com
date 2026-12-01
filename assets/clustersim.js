@@ -62,10 +62,10 @@
       } };
     }
     var pop = el('g', { class: 'csim-pop' }, svg);
-    el('rect', { x: 166, y: 346, width: 322, height: 218, rx: 30, fill: 'url(#' + id + 'p)', stroke: '#565A61', 'stroke-width': 2 }, pop);
-    var popSign = sign(pop, 327, 397, 30, 7, 28);
+    el('rect', { x: 188, y: 220, width: 470, height: 288, rx: 36, fill: 'url(#' + id + 'p)', stroke: '#565A61', 'stroke-width': 2 }, pop);
+    var popSign = sign(pop, 423, 272, 44, 9, 40);
     ['To Resume Previous', 'Set Speed', 'Press RES'].forEach(function (t, k) {
-      el('text', { x: 327, y: 472 + k * 35, 'text-anchor': 'middle', 'font-size': 26, fill: '#F1F2F4' }, pop).textContent = t;
+      el('text', { x: 423, y: 376 + k * 45, 'text-anchor': 'middle', 'font-size': 36, fill: '#F1F2F4' }, pop).textContent = t;
     });
     var pan = el('g', {}, svg);
     var lim = sign(pan, 1683, 232, 48, 11, 44);
@@ -131,8 +131,9 @@
     function tick(dt) {
       if (S.rs) { S.rs.z -= (reduce ? 3 : 1.25) * dt * (S.v / 70); if (S.rs.z <= 1.5) { var cb = S.rs.cb, val = S.rs.val; S.rs = null; if (cb) cb(val); } }
       if (S.pop != null) { S.popW += dt; if (S.popW >= WINDOW) { S.pop = null; if (S.onTimeout) S.onTimeout(); } }
-      var target = S.acc === 'on' ? S.set : S.drive, diff = target - S.v, a = diff > 0 ? 2.2 : 3.2;
-      S.v = reduce ? target : S.v + Math.sign(diff) * Math.min(Math.abs(diff), a * dt);
+      var target = S.acc === 'on' ? S.set : S.drive, diff = target - S.v;
+      if (target !== S.tgt) { S.tgt = target; S.rate = Math.max(Math.abs(diff) / 4, 0.5); }
+      S.v = reduce ? target : S.v + Math.sign(diff) * Math.min(Math.abs(diff), S.rate * dt);
       if (!reduce) S.d += (S.v / 70) * 1.05 * dt;
       draw();
     }
@@ -286,11 +287,16 @@
     root.classList.add('csim', 'csim--tobe');
     root.innerHTML =
       '<div class="csim-bar"><div class="csim-seg" role="group" aria-label="Design"><button type="button" class="cop-btn" aria-pressed="false" data-m="brief">As briefed</button><button type="button" class="cop-btn" aria-pressed="true" data-m="tobe">One press back</button></div>' +
-      '<span class="csim-chip" aria-hidden="true">RES</span></div>' +
+      '<span class="csim-chip" aria-hidden="true"><b>RES</b><i></i></span></div>' +
       '<div class="csim-stage"></div><p class="csim-msg" aria-live="polite"></p>';
     var C = Cluster(root.querySelector('.csim-stage'), { iacc: true, units: 'mph', label: 'Instrument cluster on the Detroit commute' });
     var m = msgTo(root.querySelector('.csim-msg')), tl = Timeline(), chip = root.querySelector('.csim-chip'), btns = root.querySelectorAll('.csim-seg button');
-    var run = Runner(root, function (dt) { C.tick(dt); });
+    var run = Runner(root, function (dt) {
+      C.tick(dt);
+      var live = C.S.pop != null;
+      chip.classList.toggle('is-live', live);
+      chip.style.setProperty('--w', live ? Math.max(0, 1 - C.S.popW / WINDOW).toFixed(3) : 0);
+    });
     function start(mode) {
       tl.clear(); chip.classList.remove('is-on');
       [].forEach.call(btns, function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === mode)); });
@@ -303,8 +309,8 @@
             m('As briefed', 'The set speed drops to 55 with no message. Traffic keeps going at 70, and there is no quick way back.', 'warn');
           } else {
             C.newLimit(55);
-            m('One press back', 'The set speed drops to 55, and the message offers RES as a way back.', 'warn');
-            tl.at(1700, function () {
+            m('One press back', 'The set speed drops to 55. For five seconds, the message is up and RES is live as a way back.', 'warn');
+            tl.at(2200, function () {
               chip.classList.add('is-on'); C.res();
               m('RES pressed', 'Back to 70 with traffic, in one press.', 'ok');
               tl.at(600, function () { chip.classList.remove('is-on'); });
@@ -342,10 +348,12 @@
       '<div class="csim-foot"><p class="csim-msg" aria-live="polite"></p><ol class="csim-log" aria-label="What happened"></ol></div>';
     var C = Cluster(root.querySelector('.csim-stage'), { iacc: true, label: 'Instrument cluster, Auto mode' });
     var m = msgTo(root.querySelector('.csim-msg')), log = root.querySelector('.csim-log'), play = root.querySelector('.csim-play'), tl = Timeline();
-    var road = [50, null, 30, 80, 60, 100], ri = 0, gapT = 0, cruising = false;
+    var road = [50, 30, 80, 60, 100], ri = 0, gapT = 0, cruising = false, resHot = root.querySelector('.csim-hot[data-k="res"]');
     var run = Runner(root, function (dt) {
       C.tick(dt);
       if (cruising && !C.S.rs) { gapT += dt; if (gapT > 7.5) { gapT = 0; drive(); } }
+      resHot.classList.toggle('is-live', C.S.pop != null);
+      resHot.style.setProperty('--w', C.S.pop != null ? Math.max(0, 1 - C.S.popW / WINDOW).toFixed(3) : 0);
     });
     function note(t) { var li = document.createElement('li'); li.textContent = t; log.insertBefore(li, log.firstChild); while (log.children.length > 4) log.removeChild(log.lastChild); }
     function say() {
@@ -389,10 +397,9 @@
       tl.at(800, function () { press('acc', 1); });
       tl.at(2200, function () { press('res', 1); });
       tl.at(3600, function () { C.sign(50, function () { C.newLimit(50); note('New limit 50: set speed followed'); say(); }); });
-      tl.at(12500, function () { C.newLimit(null); note('No limit detected: set speed kept'); say(); });
-      tl.at(15000, function () { C.sign(30, function () { C.newLimit(30); note('New limit 30: set speed followed'); say(); tl.at(1800, function () { press('res', 1); }); }); });
-      tl.at(22000, function () { press('res', 1); });
-      tl.at(24500, function () { play.textContent = 'Play the happy path'; ri = 3; gapT = 0; cruising = true; m('Your turn', 'The road keeps going with new limits. Try SET, CANC, RES and the distance buttons.'); });
+      tl.at(12000, function () { C.sign(30, function () { C.newLimit(30); note('New limit 30: set speed followed'); say(); tl.at(1800, function () { press('res', 1); }); }); });
+      tl.at(19000, function () { press('res', 1); });
+      tl.at(23000, function () { play.textContent = 'Play the happy path'; ri = 2; gapT = 0; cruising = true; m('Your turn', 'The road keeps going with new limits. Try SET, CANC, RES and the distance buttons.'); });
       run.loop();
     });
     reset();

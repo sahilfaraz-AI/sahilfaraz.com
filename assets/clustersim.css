@@ -1,6 +1,6 @@
 /* Cluster models (clustersim.js) */
 @font-face{font-family:"Cluster Sans";src:url(icc/cluster-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}
-.csim{--csim-ink:#F4F3E8;--csim-ink2:#D9D8CC;--csim-ink3:#A3A296;--csim-line:rgba(244,243,232,.14);--csim-lime:#EBFC72;--csim-ok:#7EDB5A;--csim-warn:#F2C94C;display:grid;gap:14px;margin:18px 0 10px;padding:16px;border:1px solid var(--csim-line);border-radius:12px;background:#0D0E09;color:var(--csim-ink)}
+.csim{--csim-ink:#F4F3E8;--csim-ink2:#D9D8CC;--csim-ink3:#A3A296;--csim-line:rgba(244,243,232,.14);--csim-lime:#EBFC72;--csim-ok:#7EDB5A;--csim-warn:#F2C14E;display:grid;gap:14px;margin:18px 0 10px;padding:16px;border:1px solid var(--csim-line);border-radius:12px;background:#0D0E09;color:var(--csim-ink)}
 .csim svg{display:block;width:100%;height:auto}
 .csim svg text{font-family:"Cluster Sans","Open Sans",sans-serif}
 .csim-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -40,3 +40,10 @@
 .csim .cop-btn:active{transform:scale(.97)}
 .csim .cop-btn:focus-visible{outline:2px solid var(--csim-lime);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.csim .cop-btn:hover{border-color:var(--c-ink3)}}
+/* RES is live only while the message is up: five seconds */
+.csim-chip{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.csim-chip b{font-weight:600}
+.csim-chip i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--csim-lime);transform-origin:left center;transform:scaleX(var(--w,0))}
+.csim-chip.is-live{border-color:var(--csim-lime);color:var(--csim-ink)}
+.csim-hot::after{content:"";position:absolute;left:8%;right:8%;bottom:8%;height:5px;border-radius:3px;background:#3F8F1F;transform-origin:left center;transform:scaleX(var(--w,0))}
+.csim-hot.is-live{box-shadow:0 0 0 3px #4C9A2A}
