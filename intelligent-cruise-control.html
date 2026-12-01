@@ -1412,6 +1412,33 @@ section#next{padding-top:72px}
 #arch .ns-cl figcaption{min-height:3.2em}
 @media (max-width:900px){#arch .ns-stack{grid-template-columns:1fr}#arch .ns-cl figcaption{min-height:0}}
 
+/* V22 type system: one eyebrow style, one meta style, one contents style */
+:root{--f-body:var(--f-sans);--eyebrow:500 12px/1.3 var(--f-mono)}
+.mono,.meta dt,.toc>p,.more-h,.ctx-list dt,.heard>.mono,.decide .mono,.cop-pair-bar button{font:var(--eyebrow);letter-spacing:.08em;text-transform:uppercase}
+.mono,.meta dt,.toc>p{color:var(--ink-3)}
+.ch-k{color:var(--lime)}
+/* project facts */
+.hero .meta{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:28px 48px;margin-top:40px;padding-top:28px}
+.meta dt{margin-bottom:8px}
+.meta dd{font:500 16px/1.5 var(--f-body);color:var(--ink);max-width:44ch}
+.meta .full dd{max-width:none}
+.more-hint{font-size:15px;color:var(--ink-2)}
+@media (max-width:760px){.hero .meta{grid-template-columns:1fr;gap:20px}}
+/* contents */
+.toc>p{margin:0 0 14px}
+.toc>ol{gap:2px}
+.toc a{font:500 13.5px/1.35 var(--f-body);color:var(--ink-3);padding:6px 0 6px 14px}
+.toc .tg>a{color:var(--ink-2)}
+.toc .tg.open>a{color:var(--ink);font-weight:600}
+.toc .tg>ol a{font:400 12.5px/1.35 var(--f-body);padding:5px 0 5px 24px;color:var(--ink-3)}
+.toc a.is-active{color:var(--ink);font-weight:600;border-left-color:var(--lime)}
+.toc .tg>ol a.is-active{color:var(--ink);font-weight:500;border-left-color:var(--lime)}
+.toc a:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:2px}
+@media (hover:hover){.toc a:hover{color:var(--ink)}}
+/* the brief sits straight */
+.onepager{transform:none;border-radius:10px;max-width:460px}
+.onepager .fcr-ask{margin:2px 0 14px;font-size:15px;line-height:1.5;color:#2b2a24}
+
 </style>
 <script src="assets/analytics.js" defer></script>
 <script>if(/[?&]draft\b/.test(location.search))document.documentElement.classList.add("draft")</script>
@@ -1528,9 +1555,10 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
         <div class="onepager" aria-label="Illustration of the Feature Change Request and the competitor it used as a reference">
           <div class="fcr">Feature Change Request · Program team</div>
           <div class="h">Intelligent Cruise Control</div>
+          <p class="fcr-ask">Implement Intelligent Cruise Control on the existing Atlantis High architecture, using shared BMW product specifications.</p>
           <div class="owner"><span>Feature owner</span><b>Sahil Faraz</b></div>
           <ul class="brief-list"><li>Use the existing ACC HMI</li><li>Use the existing steering wheel switches</li><li>Fit the current cluster framework</li></ul>
-          <div class="fcr-ref"><span>Reference</span>BMW, which shares our architecture. One of the few with this feature on the market.</div>
+          <div class="fcr-ref"><span>Reference</span>BMW, one of the few with this feature on the market.</div>
         </div>
       </div>
       <div class="q-side">
@@ -1543,7 +1571,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       <p class="mono">What I heard, paraphrased</p>
       <ol>
         <li><span class="hd-n">01</span><q>None of the competitors do it.</q></li>
-        <li><span class="hd-n">02</span><q>We already do this for another feature (Intelligent Speed Limiter).</q></li>
+        <li><span class="hd-n">02</span><q>We already do this for another feature (Intelligent Speed Limiter) in another market.</q></li>
         <li><span class="hd-n">03</span><q>Let's not be the only ones on an island.</q></li>
       </ol>
     </div>
