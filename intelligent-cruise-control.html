@@ -1591,7 +1591,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 </header>
 
 <div id="case"><main>
-<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Secondary research</a></li><li><a href="#pushback">Proposal and pushback</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#road">To-be journey</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#need">The need</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#options">Popup or minimal cue</a></li><li><a href="#results">Results</a></li><li><a href="#regulation">DCAS</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
+<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Secondary research</a></li><li><a href="#pushback">Proposal and pushback</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#road">To-be journey</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#need">The need</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#options">Popup or minimal cue</a></li><li><a href="#results">Results</a></li><li><a href="#regulation">DCAS</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#measure">Measuring success</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
 <!-- HERO -->
 <div class="hero hero--wide">
   <div class="wrap hero-grid hero-grid--one">
@@ -1890,7 +1890,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       <figure data-r><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-tt-green.webp" aria-label="View the cluster render full size"><img class="tt-img" src="assets/icc/hmi-tt-green.webp" alt="Speed panel: limit 80, vehicle speed 80, set speed 80, green telltale" width="350" height="345" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button><figcaption><span class="mono">Green telltale</span><b>Following the limit</b>The set speed equals the detected limit, here 80.</figcaption></figure>
     </div>
     <h3 class="sub-h3 gap" data-r>When the limit changes</h3>
-    <p class="sub-lede" data-r>A message shows in the popup area for five seconds. What it says depends on the mode.</p>
+    <p class="sub-lede" data-r>A message shows in the popup area for five seconds, enough to see the new limit and the instruction. The instruction always uses the same button, RES. What it does depends on the mode the driver picks in settings.</p>
     <div class="pop-pair">
       <figure data-r><figcaption><span class="mono">Manual mode, the default</span>Still at 70. RES accepts 80. Doing nothing keeps 70.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-manual-popup.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-manual-popup.webp" alt="Manual mode: the popup reads Speed zone detected, to accept press RES, while the set speed stays at 70 with a white telltale" width="2117" height="743" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
       <figure data-r><figcaption><span class="mono">Auto mode</span>Already at 80. RES within five seconds returns to 70. This message is what this case study is about.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
@@ -2019,7 +2019,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 <section id="next" data-group="next" class="ch-open">
   <div class="wrap">
     <div class="ch-head"><p class="mono ch-k" data-r>What's next</p><h2 data-split class="ch-h">Next architecture: no popups</h2><p class="ch-lede" data-r>The key takeaway from the study: people want to see the rejection HMI, but popups could be simplified to reduce annoyance and keep that space for higher priority communication. The next architecture moves the guidance next to the set speed.</p></div>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How it got into upcoming releases</span><span class="more-h">Study report, global UX alignment</span></summary><div class="more-b"><p>After a global UX alignment on the study report, I specified this for the next architecture. It needs a new cluster framework, so it couldn't go into the current release. I've pushed it into upcoming releases.</p></div></details>
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How the North Star was released</span><span class="more-h">Study report, global UX alignment</span></summary><div class="more-b"><p>After a global UX alignment on the study report, I specified this for the next architecture. It needs a new cluster framework, so it couldn't go into the current release. The North Star version has been released recently.</p></div></details>
   </div>
 </section>
 
@@ -2029,13 +2029,25 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <ul class="evid" data-r>
       <li><span class="mono">Wants to see it</span><p>“It's nice, big, bold and placed at the center.”<small>Participant 29, on Option A's message</small></p></li>
       <li><span class="mono">Too fast</span><p>7 of 29 said the message disappeared before they could read it.</p></li>
-      <li><span class="mono">Less is more</span><p>7 of 29 liked Option B's minimal layout with no popups.</p></li>
+      <li><span class="mono">Less is more</span><p>7 of 29 liked Option B's minimal layout with no popups. One participant said that after a while the popup might not be necessary, and they'd prefer minimal in the long run.</p></li>
     </ul>
     <div class="ns-stack">
       <figure class="ns-cl" data-r><figcaption><span class="mono">Today, Auto mode</span>Entering an 80 zone: the message uses the popup area, beside the driver assistance view.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
       <figure class="ns-cl ns-cl--star" data-r><figcaption><span class="mono">North Star, Auto mode</span>RES to recall 70 sits under the speed limit sign, with a green triangle to the set speed. The popup area stays free.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-north-star.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-north-star.webp?v=24" alt="North Star on the cluster, entering an 80 zone: the set speed of 80 in green with a green triangle from the outlined speed limit sign, the telltale, and RES to recall 70 under the sign. No popup" width="2094" height="751" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
     </div>
-    <p class="fine" data-r>Cluster renders from my HMI proposals. Direction, not final graphics.</p>
+    <p class="fine" data-r>Cluster renders from my HMI proposals, not final graphics.</p>
+  </div>
+</section>
+
+<section id="measure" data-group="next">
+  <div class="wrap">
+    <h2 class="sub-h" data-r>How I'll measure success</h2>
+    <p class="sub-lede" data-r>The study shows the design works in a simulator. On the road, I'll watch three signals.</p>
+    <ul class="evid" data-r>
+      <li><span class="mono">Rejections</span><p>How often drivers press RES within the five seconds. It shows how often a new limit is wrong or unwanted.</p></li>
+      <li><span class="mono">Retention</span><p>How many drivers keep Auto mode on over time, rather than switching back to Manual or turning it off.</p></li>
+      <li><span class="mono">Sentiment</span><p>Owner complaints about unexpected speed changes, compared with the competitors in the benchmark.</p></li>
+    </ul>
   </div>
 </section>
 
