@@ -1547,12 +1547,17 @@ svg text::selection,svg tspan::selection{fill:#13140E}
 .rmod-steps li.is-now::before{background:var(--lime)}
 .rmod .cop-btn.is-press{transform:scale(.97);background:var(--lime);color:#13140E;border-color:var(--lime)}
 .rmod-btns .cop-btn:disabled{opacity:.45}
+/* V26: snippet is plain; every cluster render opens full size */
+.flow-snip{max-width:780px;margin:14px 0 8px;background:#fff;border-radius:10px;overflow:hidden}
+.flow-snip img{display:block;width:100%;height:auto}
+.zoom-img .tt-img{margin:0}
+.tt-pair .zoom-img,.hero-fig .zoom-img{margin:0}
 
 </style>
 <script src="assets/analytics.js" defer></script>
 <script>if(/[?&]draft\b/.test(location.search))document.documentElement.classList.add("draft")</script>
 <link rel="stylesheet" href="assets/copdemo.css?v=24">
-<script src="assets/copdemo.js?v=24" defer></script><script src="assets/resmodel.js?v=25" defer></script>
+<script src="assets/copdemo.js?v=24" defer></script><script src="assets/resmodel.js?v=26" defer></script>
 </head>
 <body class="has-toc">
 <div class="arrive" id="arrive" aria-hidden="true"><b id="arriveL"></b></div>
@@ -1594,7 +1599,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       <p class="mono" data-r>ADAS HMI · Stellantis · In development</p>
       <h1 data-split>Intelligent Cruise Control</h1>
       <p class="lede" data-r>I was asked to design Intelligent Cruise Control to match a competitor. I found an edge case nobody had planned for: when the detected speed limit is wrong, drivers have no quick way to undo the speed change. I built the case with user evidence and got stakeholders to adopt my design.</p>
-      <figure class="hero-fig" data-r><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" decoding="async"><figcaption>The design I proposed, entering an 80&nbsp;km/h zone in Auto mode.</figcaption></figure>
+      <figure class="hero-fig" data-r><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button><figcaption>The design I proposed, entering an 80&nbsp;km/h zone in Auto mode.</figcaption></figure>
       <dl class="meta" data-r>
         <div><dt>My role</dt><dd>Global Feature Lead and owner of the spec, with two supporting designers in Europe</dd></div>
         <div><dt>Deliverable</dt><dd>HMI logic and flow (L&amp;F)</dd></div>
@@ -1881,26 +1886,26 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <h3 class="sub-h3 gap" data-r>Reading the cluster</h3>
     <p class="sub-lede" data-r>On the right of the cluster: the speed limit sign the car detects, the vehicle speed in large numbers, and the set speed in green. The lollipop next to the set speed is the speed limit telltale.</p>
     <div class="tt-pair">
-      <figure data-r><img class="tt-img" src="assets/icc/hmi-tt-white.webp" alt="Speed panel: limit 80, vehicle speed 70, set speed 70, white telltale" width="350" height="345" loading="lazy" decoding="async"><figcaption><span class="mono">White telltale</span><b>On, one press away</b>The set speed is the driver's own, here 70 in an 80 zone. One press on RES follows the limit.</figcaption></figure>
-      <figure data-r><img class="tt-img" src="assets/icc/hmi-tt-green.webp" alt="Speed panel: limit 80, vehicle speed 80, set speed 80, green telltale" width="350" height="345" loading="lazy" decoding="async"><figcaption><span class="mono">Green telltale</span><b>Following the limit</b>The set speed equals the detected limit, here 80.</figcaption></figure>
+      <figure data-r><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-tt-white.webp" aria-label="View the cluster render full size"><img class="tt-img" src="assets/icc/hmi-tt-white.webp" alt="Speed panel: limit 80, vehicle speed 70, set speed 70, white telltale" width="350" height="345" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button><figcaption><span class="mono">White telltale</span><b>On, one press away</b>The set speed is the driver's own, here 70 in an 80 zone. One press on RES follows the limit.</figcaption></figure>
+      <figure data-r><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-tt-green.webp" aria-label="View the cluster render full size"><img class="tt-img" src="assets/icc/hmi-tt-green.webp" alt="Speed panel: limit 80, vehicle speed 80, set speed 80, green telltale" width="350" height="345" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button><figcaption><span class="mono">Green telltale</span><b>Following the limit</b>The set speed equals the detected limit, here 80.</figcaption></figure>
     </div>
     <h3 class="sub-h3 gap" data-r>When the limit changes</h3>
     <p class="sub-lede" data-r>A message shows in the popup area for five seconds. What it says depends on the mode.</p>
     <div class="pop-pair">
-      <figure data-r><figcaption><span class="mono">Manual mode, the default</span>Still at 70. RES accepts 80. Doing nothing keeps 70.</figcaption><img class="hmi-img" src="assets/icc/hmi-manual-popup.webp" alt="Manual mode: the popup reads Speed zone detected, to accept press RES, while the set speed stays at 70 with a white telltale" width="2117" height="743" loading="lazy" decoding="async"></figure>
-      <figure data-r><figcaption><span class="mono">Auto mode</span>Already at 80. RES within five seconds returns to 70. This message is what this case study is about.</figcaption><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" loading="lazy" decoding="async"></figure>
+      <figure data-r><figcaption><span class="mono">Manual mode, the default</span>Still at 70. RES accepts 80. Doing nothing keeps 70.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-manual-popup.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-manual-popup.webp" alt="Manual mode: the popup reads Speed zone detected, to accept press RES, while the set speed stays at 70 with a white telltale" width="2117" height="743" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
+      <figure data-r><figcaption><span class="mono">Auto mode</span>Already at 80. RES within five seconds returns to 70. This message is what this case study is about.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
     </div>
     <p class="fine" data-r>Cluster renders from my HMI proposal. The white and Manual mode states are edited from the same render.</p>
 
     <h3 class="sub-h3 gap" data-r>The logic and flow document</h3>
     <p class="sub-lede" data-r>Every state the cluster can be in, and every button press, timeout and limit change between them. This snippet covers Manual mode.</p>
-    <button type="button" class="zoom-img flow-zoom" data-zoom-src="assets/icc/released-lf.webp" data-zoom-light aria-label="View the logic and flow snippet full size" data-r><img src="assets/icc/released-lf.webp" alt="A snippet of the logic and flow for Manual mode: about 25 cluster states connected by button presses, timeouts and limit changes" loading="lazy" decoding="async" width="1200" height="524"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button>
+    <figure class="flow-snip" data-r><img src="assets/icc/released-lf.webp" alt="A snippet of the logic and flow for Manual mode: about 25 cluster states connected by button presses, timeouts and limit changes" loading="lazy" decoding="async" width="1200" height="524"></figure>
 
     <h3 class="sub-h3 gap" data-r>Auto mode, from cruise off to a new limit</h3>
     <p class="sub-lede" data-r>ACC puts cruise in standby with a set speed of --, and SET engages at the current speed. In Auto mode, the set speed then follows a new limit, and a message shows for five seconds. RES within that time returns to the previous set speed.</p>
     <div data-resmodel data-r></div>
     <p class="fine" data-r>Model on my cluster render, following the logic and flow. Press Play for the happy path, or use ACC, SET and RES yourself.</p>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Auto mode task flow and edge cases</span><span class="more-h">Timeout, matching speed, no sign</span></summary><div class="more-b">    <div class="flow">
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Auto mode task flow</span><span class="more-h">Happy path and timeout</span></summary><div class="more-b">    <div class="flow">
       <svg viewBox="0 0 1000 300" role="img" aria-labelledby="tfT"><title id="tfT">Task flow: a new limit changes the set speed, and RES within five seconds returns to the previous set speed</title>
         <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="rgba(244,243,232,.5)"/></marker></defs>
         <g class="node"><rect x="10" y="110" width="160" height="80" rx="12"/><text x="90" y="144" text-anchor="middle" font-size="15" font-weight="600">Cruising at 70</text><text x="90" y="166" text-anchor="middle" font-size="12" fill="#A3A296">Auto mode on</text></g>
@@ -1918,8 +1923,6 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     </div>
       <dl class="ctx-list">
         <div><dt>Timeout</dt><dd>No press within five seconds, and the car stays at 80.</dd></div>
-        <div><dt>Matches your speed</dt><dd>If the new limit matches the driver's set speed, there's no message.</dd></div>
-        <div><dt>Cancelled or no sign</dt><dd>A cancelled set speed updates quietly. With no sign, the set speed stays.</dd></div>
       </dl></div></details><details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Manual mode logic and flow</span><span class="more-h">The factory default</span></summary><div class="more-b">
       <p>A new limit is a proposal: RES accepts it, and no press keeps the set speed.</p>
     <div class="flow">
@@ -2029,8 +2032,8 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       <li><span class="mono">Less is more</span><p>7 of 29 liked Option B's minimal layout with no popups.</p></li>
     </ul>
     <div class="ns-stack">
-      <figure class="ns-cl" data-r><figcaption><span class="mono">Today, Auto mode</span>Entering an 80 zone: the message uses the popup area, beside the driver assistance view.</figcaption><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async"></figure>
-      <figure class="ns-cl ns-cl--star" data-r><figcaption><span class="mono">North Star, Auto mode</span>RES to recall 70 sits under the speed limit sign, with a green triangle to the set speed. The popup area stays free.</figcaption><img class="hmi-img" src="assets/icc/hmi-north-star.webp?v=24" alt="North Star on the cluster, entering an 80 zone: the set speed of 80 in green with a green triangle from the outlined speed limit sign, the telltale, and RES to recall 70 under the sign. No popup" width="2094" height="751" loading="lazy" decoding="async"></figure>
+      <figure class="ns-cl" data-r><figcaption><span class="mono">Today, Auto mode</span>Entering an 80 zone: the message uses the popup area, beside the driver assistance view.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
+      <figure class="ns-cl ns-cl--star" data-r><figcaption><span class="mono">North Star, Auto mode</span>RES to recall 70 sits under the speed limit sign, with a green triangle to the set speed. The popup area stays free.</figcaption><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-north-star.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-north-star.webp?v=24" alt="North Star on the cluster, entering an 80 zone: the set speed of 80 in green with a green triangle from the outlined speed limit sign, the telltale, and RES to recall 70 under the sign. No popup" width="2094" height="751" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button></figure>
     </div>
     <p class="fine" data-r>Cluster renders from my HMI proposals. Direction, not final graphics.</p>
   </div>
@@ -2495,6 +2498,15 @@ window.initExtras=function(){
     x.addEventListener('click',close); ov.addEventListener('click',close); addEventListener('keydown',esc);
     T('option_full_size',{label:btn.getAttribute('aria-label')});
   }); });
+
+  /* full-size views live in history: back closes the view and keeps your place */
+  var zoomHist=false;
+  new MutationObserver(function(){
+    var open=document.querySelector('.img-over,.jm-over');
+    if(open && !zoomHist){ zoomHist=true; history.pushState({zoom:1},''); }
+    else if(!open && zoomHist){ zoomHist=false; if(history.state&&history.state.zoom) history.back(); }
+  }).observe(document.body,{childList:true});
+  addEventListener('popstate',function(){ if(zoomHist){ zoomHist=false; var x=document.querySelector('.jm-x'); if(x) x.click(); } });
 
   if(!window.gsap||reduce) return;
   gsap.registerPlugin(ScrollTrigger);
