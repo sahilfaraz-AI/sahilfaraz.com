@@ -1461,6 +1461,29 @@ section#next{padding-top:72px}
 .pop-pair figcaption .mono,.tt-pair figcaption .mono{display:block;margin-bottom:6px}
 .pop-pair .hmi-img{margin:12px 0 0}
 @media (max-width:900px){.cc-cols,.tt-pair,.pop-pair{grid-template-columns:1fr}.tt-pair figure{grid-template-columns:150px minmax(0,1fr)}.pop-pair figcaption{min-height:0}}
+/* V23: option renders open full size */
+.zoom-img{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;margin:12px 0 16px}
+.zoom-img .hmi-img{margin:0}
+.zoom-img:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.zoom-hint{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(13,14,9,.82);color:var(--ink);font:var(--eyebrow);letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateY(4px);transition:opacity .2s var(--ease-ui),transform .2s var(--ease-ui)}
+.zoom-hint .ic{width:14px;height:14px}
+.zoom-img:focus-visible .zoom-hint{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.zoom-img:hover .zoom-hint{opacity:1;transform:none}}
+@media (hover:none){.zoom-hint{opacity:1;transform:none}}
+.img-over{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:72px clamp(12px,3vw,40px) 40px;background:rgba(9,10,6,.985);cursor:zoom-out;opacity:0;transition:opacity .2s var(--ease-ui)}
+.img-over img{display:block;max-width:min(2117px,100%);max-height:100%;width:auto;height:auto;border-radius:12px;transform:scale(.97);transition:transform .25s var(--ease-ui)}
+.img-over.on{opacity:1}
+.img-over.on img{transform:none}
+.push-out{margin-top:28px}
+@media (prefers-reduced-motion:reduce){.img-over,.img-over img,.zoom-hint{transition:none}}
+/* V23 motion tokens (Emil Kowalski): extend the page's own --ease, no parallel system */
+:root{--ease:cubic-bezier(.23,1,.32,1);--ease-ui:var(--ease);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.more-i,.more-i::before,.more-i::after{transition-duration:.2s}
+@supports (interpolate-size:allow-keywords){.more::details-content{transition-duration:.25s}}
+button:active,.rm-pill:active,.jm-zoom:active,.cop-btn:active{transform:scale(.97)}
+button,.rm-pill,.jm-zoom,.cop-btn{transition:transform .16s var(--ease-ui),background-color .2s ease,border-color .2s ease,color .2s ease}
+.zoom-img:active{transform:none}
+@media (prefers-reduced-motion:reduce){button:active,.rm-pill:active,.jm-zoom:active,.cop-btn:active{transform:none}}
 
 </style>
 <script src="assets/analytics.js" defer></script>
@@ -1500,7 +1523,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 </header>
 
 <div id="case"><main>
-<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li><li><a href="#cluster">Reading the cluster</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Industry landscape</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#need">The need</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#results">Results</a></li><li><a href="#released">Released</a></li><li><a href="#regulation">DCAS</a></li><li><a href="#road">On the road</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
+<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li><li><a href="#cluster">Reading the cluster</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Secondary research</a></li><li><a href="#pushback">Proposal and pushback</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#need">The need</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#results">Results</a></li><li><a href="#released">Released</a></li><li><a href="#regulation">DCAS</a></li><li><a href="#road">On the road</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
 <!-- HERO -->
 <div class="hero hero--wide">
   <div class="wrap hero-grid hero-grid--one">
@@ -1556,7 +1579,6 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <ol class="trail-list"><li><i>1</i><b>The problem space</b><span>What happens when the limit is wrong?</span></li><li><i>2</i><b>The turning point</b><span>A 15 mph drop on the team’s commute</span></li><li><i>3</i><b>Alignment</b><span>Prioritization, review, logic and flow</span></li><li><i>4</i><b>Validate</b><span>Simulator study, then DCAS</span></li><li><i>5</i><b>What's next</b><span>No popups on the next architecture</span></li></ol>
   </div>
 </section>
-<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 0 · THE BASICS -->
 <section id="basics" data-group="basics" class="ch-open">
   <div class="wrap">
@@ -1597,11 +1619,10 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <p class="fine" data-r>Cluster renders from my HMI proposal. The white and Manual mode states are edited from the same render.</p>
   </div>
 </section>
-<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 1 · THE PROBLEM SPACE -->
 <section id="question" data-group="question" class="ch-open">
   <div class="wrap">
-    <div class="ch-head"><p class="mono ch-k" data-r>The problem space</p><h2 data-split class="ch-h">“What happens when the limit is wrong?”</h2></div>
+    <div class="ch-head"><p class="mono ch-k" data-r>The problem space</p><h2 data-split class="ch-h">A late feature, and a reference to match</h2></div>
   </div>
 </section>
 
@@ -1620,18 +1641,9 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
         </div>
       </div>
       <div class="q-side">
-        <p class="q-lead" data-r>The program team asked me to match BMW, which shares our architecture. In its Auto mode, the set speed changes to every new limit, and nothing on the cluster tells the driver how to reject it.</p>
-        <p class="sub-lede" data-r>As the Traffic Sign Assist feature lead, I asked in the first review: what happens when the detected limit is wrong?</p>
-        <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Why I asked</span><span class="more-h">Traffic Sign Assist</span></summary><div class="more-b"><p>Traffic Sign Assist reads the limit this feature acts on. I had worked through how it's built with performance engineers, functional integrators, electrical engineering, homologation experts, functional safety experts and suppliers. Not everyone on the program had.</p></div></details>
+        <p class="q-lead" data-r>The feature was already late. The program team asked me to implement it on our existing architecture, using BMW's shared product specifications.</p>
+        <p class="sub-lede" data-r>The expectation was quick delivery, without reinventing the wheel. In BMW's Auto mode, the set speed changes to every new limit, and nothing on the cluster tells the driver how to reject it.</p>
       </div>
-    </div>
-    <div class="heard" data-r>
-      <p class="mono">What I heard, paraphrased</p>
-      <ol>
-        <li><span class="hd-n">01</span><q>None of the competitors do it.</q></li>
-        <li><span class="hd-n">02</span><q>We already do this for another feature (Intelligent Speed Limiter) in another market.</q></li>
-        <li><span class="hd-n">03</span><q>Let's not be the only ones on an island.</q></li>
-      </ol>
     </div>
     <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Context and constraints</span><span class="more-h">Business needs, users, budget, guardrail</span></summary><div class="more-b">
       <dl class="ctx-list">
@@ -1646,8 +1658,11 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 
 <section id="data" data-group="question">
   <div class="wrap">
-    <h2 class="sub-h" data-r>Industry landscape</h2>
-    <h3 class="sub-h3" data-r>How often the detected limit is wrong</h3>
+    <h2 class="sub-h" data-r>Secondary research</h2>
+    <p class="q-lead" data-r>“What happens when the detected limit is wrong?”</p>
+    <p class="sub-lede" data-r>As the Traffic Sign Assist feature lead, I knew detection isn't perfect. Before designing, I looked at three things: detection accuracy across the industry, a competitive benchmark, and owner feedback.</p>
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Why I asked</span><span class="more-h">Traffic Sign Assist</span></summary><div class="more-b"><p>Traffic Sign Assist reads the limit this feature acts on. I had worked through how it's built with performance engineers, functional integrators, electrical engineering, homologation experts, functional safety experts and suppliers. Not everyone on the program had.</p></div></details>
+    <h3 class="sub-h3 gap" data-r>How often the detected limit is wrong</h3>
     <p class="sub-lede" data-r>Traffic Sign Assist combines the front camera with map data to find the limit. Type approval allows some error, and cars tested on real roads land in the same range.</p>
     <div class="acc" data-r>
       <div class="acc-top"><span class="mono">How often the limit is wrong</span><span class="acc-key"><i class="k-ok"></i>Correct<i class="k-miss"></i>Wrong</span></div>
@@ -1670,7 +1685,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       </dl></div></details>
 
     <h3 class="sub-h3 gap" data-r>Competitor benchmark and owner feedback</h3>
-    <p class="sub-lede" data-r>When the program pushed back, I was the only voice for the driver in the room. I gathered user feedback from every source we had and showed how bad the experience was across the industry. That brought more people to my side. Instead of accepting the competitor's approach, I pushed to improve the experience as far as our constraints allowed.</p>
+    <p class="sub-lede" data-r>I gathered owner feedback from every source we had, to see how drivers experience competitors that work the way the brief asked for.</p>
     <div class="senti" data-r>
       <span class="mono">Owner sentiment on competitors' intelligent cruise</span>
       <p class="senti-w">Extremely negative</p>
@@ -1696,7 +1711,22 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       </dl></div></details>
   </div>
 </section>
-<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
+
+<section id="pushback" data-group="question">
+  <div class="wrap">
+    <h2 class="sub-h" data-r>Proposal and pushback</h2>
+    <p class="sub-lede" data-r>The evidence showed a problem big enough to solve. I proposed adding a rejection interaction to Auto mode, and walked the program through the competitive benchmark and the owner feedback.</p>
+    <div class="heard" data-r>
+      <p class="mono">What I heard back, paraphrased</p>
+      <ol>
+        <li><span class="hd-n">01</span><q>None of the competitors do it.</q></li>
+        <li><span class="hd-n">02</span><q>We already do this for another feature (Intelligent Speed Limiter) in another market.</q></li>
+        <li><span class="hd-n">03</span><q>Let's not be the only ones on an island.</q></li>
+      </ol>
+    </div>
+    <p class="sub-lede push-out" data-r>I was the only voice for the driver in the room. Instead of accepting the competitor's approach, I set out to make the scenario impossible to ignore.</p>
+  </div>
+</section>
 <!-- 2 · THE TURNING POINT -->
 <section id="problem" data-group="problem" class="ch-open">
   <div class="wrap">
@@ -1730,7 +1760,6 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <div class="hmw" data-r><span class="mono">How might we</span><p>How might we let drivers return to their previous speed without new hardware, a cluster redesign, or annoying existing ACC drivers?</p></div>
   </div>
 </section>
-<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 3 · ALIGNMENT -->
 <section id="alignment" data-group="alignment" class="ch-open">
   <div class="wrap">
@@ -1765,14 +1794,14 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 
 <section id="review" data-group="alignment">
   <div class="wrap">
-    <h2 class="sub-h" data-r>Global UX design review</h2>
-    <p class="sub-lede" data-r>In that call, I presented three things to the global UX director.</p>
+    <h2 class="sub-h" data-r>Escalation: global UX design review</h2>
+    <p class="sub-lede" data-r>A proper user study wasn't possible at that stage. So I escalated to the global UX design review for expert feedback, and ran a quick guerrilla test with 60 participants from the design group to build influence. I presented three things to the global UX director.</p>
     <div class="beats" id="beats">
       <div class="beat" data-r><div class="bi"><svg aria-hidden="true"><use href="#i-chart"/></svg></div><span class="mono">Industry-wide issue</span><h3>TSA and SLI performance</h3><p>How often Traffic Sign Assist and its speed limit information get the limit wrong, across the industry.</p></div>
       <div class="beat" data-r><div class="bi"><svg aria-hidden="true"><use href="#i-msg"/></svg></div><span class="mono">User impact</span><h3>Negative feedback on intelligent cruise</h3><p>Owner complaints about intelligent cruise features built on that same detection.</p></div>
       <div class="beat" data-r><div class="bi"><svg aria-hidden="true"><use href="#i-map"/></svg></div><span class="mono">The scenario</span><h3>A user journey on our commute</h3><p>The exact moment it goes wrong, and how often a daily commuter would meet it.</p></div>
     </div>
-    <p class="outcome-line" data-r><span class="mono">Result</span><span>In a guerrilla test, 60 colleagues voted, and a clear majority chose a way to reject a wrong limit. The UX director backed going beyond competitors, and the program added it to scope.</span></p>
+    <p class="outcome-line" data-r><span class="mono">Result</span><span>A clear majority of the 60 participants chose a way to reject a wrong limit. The UX director backed going beyond competitors, and the program added the rejection interaction to scope.</span></p>
   </div>
 </section>
 
@@ -1841,27 +1870,26 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <div class="cols-2">
       <div class="card concept" data-r>
         <span class="mono">Option A · popup, my spec</span>
-<img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async">
+<button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View Option A full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg>View full size</span></button>
         <ul class="list"><li>A message on every limit change: what changed and which button undoes it</li><li>A telltale next to the set speed shows the feature state</li><li>All controls on the steering wheel</li></ul>
       </div>
       <div class="card concept" data-r>
         <span class="mono">Option B · minimal cue, BMW-like</span>
-<img class="hmi-img" src="assets/icc/hmi-bmw.webp" alt="Option B on the cluster: the speed limit sign for 80 sits next to the set speed of 80, with a green triangle between them and no popup" width="1772" height="636" loading="lazy" decoding="async">
+<button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-bmw.webp" aria-label="View Option B full size"><img class="hmi-img" src="assets/icc/hmi-bmw.webp" alt="Option B on the cluster: the speed limit sign for 80 sits next to the set speed of 80, with a green triangle between them and no popup" width="1772" height="636" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg>View full size</span></button>
         <ul class="list"><li>A green triangle between the speed limit and the set speed. No message</li><li>Reject a change with SET + or SET −</li><li>Same design as BMW, and as our Intelligent Speed Limiter in another market</li></ul>
       </div>
     </div>
     <div class="stance">
       <div class="st st-sure" data-r><span class="mono">Where I pushed</span><h3>A way to reject a wrong limit</h3><p>I chose the evidence, the scenario and the forum: owner feedback, the Detroit commute, and the global UX design review.</p></div>
-      <div class="st st-open" data-r><span class="mono">Where I let data decide</span><h3>Popup or minimal cue</h3><p>I requested a simulator study with the BMW-like design, also used by our Intelligent Speed Limiter in another market, as Option B. Option A went into the spec because it fits the existing popup framework.</p></div>
+      <div class="st st-open" data-r><span class="mono">Where I let data decide</span><h3>Popup or minimal cue</h3><p>With the rejection interaction in scope, the spec went ahead with Option A, because it fits the existing popup framework. How to show it stayed open for usability testing.</p></div>
     </div>
   </div>
 </section>
-<div class="ch-tread" aria-hidden="true" style="--from:var(--bg-a);--to:var(--bg-b);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 4 · VALIDATE -->
 <section id="validate" data-group="validate" class="ch-open">
   <div class="wrap">
-    <div class="ch-head"><p class="mono ch-k" data-r>Validate</p><h2 data-split class="ch-h">Simulator study: popup vs minimal cue</h2><p class="ch-lede" data-r>Part of a feature validation study that covered discovery, engagement and usage. This section covers one task: following and ignoring limit changes.</p></div>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How the study ran</span><span class="more-h">Options, prototypes, order</span></summary><div class="more-b"><p>Option A was my popup design. Option B was the BMW-like minimal cue, also used by our Intelligent Speed Limiter in another market. The UX research team built both from my prototypes, and each participant drove both in a balanced order.</p></div></details>
+    <div class="ch-head"><p class="mono ch-k" data-r>Validate</p><h2 data-split class="ch-h">Usability test: popup vs minimal cue</h2><p class="ch-lede" data-r>The spec was already final. I found an opportunity to test the finalized design against the BMW-like solution: evidence to keep in my back pocket and, more importantly, usability feedback for our global North Star. With the rejection interaction already in scope, this is where I let the data decide.</p></div>
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How the study ran</span><span class="more-h">Scope, options, prototypes</span></summary><div class="more-b"><p>It ran as part of a feature validation study that covered discovery, engagement and usage. This section covers one task: following and ignoring limit changes. Option A was my popup design. Option B was the BMW-like minimal cue, also used by our Intelligent Speed Limiter in another market. The UX research team built both from my prototypes, and each participant drove both in a balanced order.</p></div></details>
   </div>
 </section>
 
@@ -1934,7 +1962,6 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     </div>
   </div>
 </section>
-<div class="ch-tread ct-flip" aria-hidden="true" style="--from:var(--bg-b);--to:var(--bg-a);--ink:#FFFFFF"><span class="ct-splat"></span><span class="ct-ink"></span><span class="ct-fx"></span></div>
 <!-- 5 · WHAT'S NEXT -->
 <section id="next" data-group="next" class="ch-open">
   <div class="wrap">
@@ -2218,17 +2245,17 @@ window.initCase=function(){
   if(!window.gsap||reduce){ document.querySelectorAll('.trail2 .stop').forEach(s=>s.classList.add('lit')); return; }
   gsap.registerPlugin(ScrollTrigger);
   gsap.to('.progress',{'--p':1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
-  gsap.utils.toArray('[data-split]').forEach(el=>gsap.from(el,{yPercent:30,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-  gsap.utils.toArray('[data-r]').forEach(el=>gsap.from(el,{y:28,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+  gsap.utils.toArray('[data-split]').forEach(el=>gsap.from(el,{yPercent:12,opacity:0,duration:.6,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+  gsap.utils.toArray('[data-r]').forEach(el=>gsap.from(el,{y:12,opacity:0,duration:.5,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 95%'}}));
   const tr=$('trRect'); if(tr){ const W=+tr.getAttribute('width'); tr.setAttribute('width',0);
     const stops=[...document.querySelectorAll('.trail2 .stop')];
     gsap.to(tr,{attr:{width:W},ease:'none',scrollTrigger:{trigger:'#trail2',start:'top 75%',end:'bottom 45%',scrub:.6},
       onUpdate(){ const p=+tr.getAttribute('width')/W; stops.forEach(s=>s.classList.toggle('lit',+s.dataset.x<=p+.01)); }});
     gsap.from('.trail2 .stop',{opacity:0,y:10,duration:.6,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#trail2',start:'top 80%'}}); }
-  if(document.querySelector('.bars')) gsap.from('.bar span',{scaleX:0,duration:1.2,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:'.bars',start:'top 80%'}});
+  /* study bars are data: they don't animate */
   gsap.from('.beats-line',{scaleX:0,duration:1.6,ease:'power2.inOut',scrollTrigger:{trigger:'#beats',start:'top 75%'}});
   document.querySelectorAll('[data-count]').forEach(el=>{ const n=+el.dataset.count,o={v:0};
-    gsap.to(o,{v:n,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>el.textContent=Math.round(o.v)}); });
+    el.textContent=n; });
   const strike=document.querySelector('.swap .old .w'); if(strike){ strike.style.setProperty('--s',0);
   ScrollTrigger.create({trigger:'#swap',start:'top 75%',once:true,onEnter:()=>strike.style.setProperty('--s',1)});
   gsap.from('.swap .new .pill',{x:-20,opacity:0,duration:1,delay:.8,ease:'power3.out',scrollTrigger:{trigger:'#swap',start:'top 75%'}}); }
@@ -2385,21 +2412,6 @@ window.initExtras=function(){
       var list=[].slice.call(document.querySelectorAll('details.more')), o=!list.every(function(d){ return d.open; });
       list.forEach(function(d){ d.open=o; }); syncAll(); relayout(); T('expand_all', {open:o}); }); }); }
   syncAll();
-  /* chapter breaks: a tyre rolls across, laying tread and flinging mud */
-  if(window.gsap && window.ScrollTrigger && !reduce){
-    document.querySelectorAll('.ch-tread').forEach(function(t){
-      var ink=t.querySelector('.ct-ink'), sp=t.querySelector('.ct-splat'), fx=t.querySelector('.ct-fx'); if(!ink||!sp||!fx) return;
-      var drops=[]; for(var n=0;n<10;n++){ var d=document.createElement('i'), r=1.5+Math.random()*2.5; d.style.width=d.style.height=r+'px'; d.style.left=(4+Math.random()*92)+'%'; d.style.top='50%'; fx.appendChild(d); drops.push(d); }
-      gsap.set(ink,{clipPath:'inset(0 100% 0 0)'}); gsap.set(sp,{clipPath:'inset(0 100% 0 0)',opacity:0});
-      gsap.set(drops,{opacity:0,scale:0});
-      var tl=gsap.timeline({paused:true});
-      tl.to(ink,{clipPath:'inset(0 0% 0 0)',duration:1.25,ease:'power1.inOut'},0)
-        .to(sp,{clipPath:'inset(0 0% 0 0)',opacity:.3,duration:1.25,ease:'power1.inOut'},.12);
-      drops.forEach(function(d){ var x=parseFloat(d.style.left)/100, at=.05+x*1.15, up=Math.random()<.5?-1:1;
-        tl.fromTo(d,{opacity:.6,scale:.3,y:0,x:0},{opacity:0,scale:1,y:up*(10+Math.random()*24),x:-(6+Math.random()*24),duration:.5+Math.random()*.3,ease:'power2.out'},at); });
-      ScrollTrigger.create({trigger:t,start:'top 85%',once:true,onEnter:function(){ tl.play(); }});
-    });
-  }
 
   /* journey map: full size view */
   document.querySelectorAll('[data-zoom]').forEach(function(btn){ btn.addEventListener('click', function(){
@@ -2416,12 +2428,24 @@ window.initExtras=function(){
     T(kind==='board'?'journey_board':'journey_full_size');
   }); });
 
+  /* option images: open the full-resolution render */
+  document.querySelectorAll('.zoom-img').forEach(function(btn){ btn.addEventListener('click', function(){
+    var ov=document.createElement('div'); ov.className='img-over'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label', btn.getAttribute('aria-label').replace('View ',''));
+    var im=document.createElement('img'); im.src=btn.dataset.zoomSrc; im.alt=(btn.querySelector('img')||{}).alt||''; ov.appendChild(im);
+    var x=document.createElement('button'); x.type='button'; x.className='jm-x'; x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Close';
+    document.body.appendChild(ov); document.body.appendChild(x); document.body.classList.add('jm-open');
+    requestAnimationFrame(function(){ ov.classList.add('on'); }); x.focus();
+    function close(){ ov.remove(); x.remove(); document.body.classList.remove('jm-open'); removeEventListener('keydown',esc); btn.focus(); }
+    function esc(e){ if(e.key==='Escape') close(); }
+    x.addEventListener('click',close); ov.addEventListener('click',close); addEventListener('keydown',esc);
+    T('option_full_size',{label:btn.getAttribute('aria-label')});
+  }); });
+
   if(!window.gsap||reduce) return;
   gsap.registerPlugin(ScrollTrigger);
-  document.querySelectorAll('.jm-line').forEach(function(line){ if(line.closest('details')) return; var L=line.getTotalLength(); line.style.strokeDasharray=L;
-    gsap.fromTo(line,{strokeDashoffset:L},{strokeDashoffset:0,duration:2.2,ease:'power2.inOut',scrollTrigger:{trigger:line.closest('.jm'),start:'top 70%'}}); });
-  if(document.querySelector('.acc-bar')) gsap.from('.acc-bar',{clipPath:'inset(0 100% 0 0)',duration:1.2,ease:'expo.out',stagger:.15,scrollTrigger:{trigger:'.acc',start:'top 80%'}});
-  if(document.querySelector('.pg-item')) gsap.from('.pg-item',{y:14,opacity:0,duration:.6,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:'.pgrid',start:'top 75%'}});
+  /* journey lines and accuracy bars are data: they don't animate */
+
+  if(document.querySelector('.pg-item')) gsap.from('.pg-item',{y:8,opacity:0,duration:.4,ease:'power2.out',stagger:.05,scrollTrigger:{trigger:'.pgrid',start:'top 85%'}});
   if(document.querySelector('.reply')) gsap.from('.reply',{x:-14,opacity:0,duration:.7,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:'.replies',start:'top 85%'}});
 };
 </script>
