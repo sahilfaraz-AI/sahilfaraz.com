@@ -1529,12 +1529,30 @@ button,.rm-pill,.jm-zoom,.cop-btn{transition:transform .16s var(--ease-ui),backg
 /* V24: selected text is dark on the highlight everywhere, SVG text included */
 ::selection{background:var(--lime);color:#13140E;-webkit-text-fill-color:#13140E}
 svg text::selection,svg tspan::selection{fill:#13140E}
+/* V25: study evidence behind the North Star; three learnings in one row */
+.evid{list-style:none;margin:6px 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.evid li{padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper-2)}
+.evid .mono{display:block;margin-bottom:10px;color:var(--lime)}
+.evid p{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
+.evid small{display:block;margin-top:8px;font-size:13px;color:var(--ink-3)}
+@media (min-width:900px){.learn{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.evid{grid-template-columns:1fr}}
+/* V25: the demo follows activation from off */
+.rmod-steps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:var(--eyebrow);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.rmod-steps li{display:inline-flex;align-items:center;gap:8px}
+.rmod-steps li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:background-color .2s ease}
+.rmod-steps li.is-done{color:var(--ink-2)}
+.rmod-steps li.is-done::before{background:currentColor}
+.rmod-steps li.is-now{color:var(--lime)}
+.rmod-steps li.is-now::before{background:var(--lime)}
+.rmod .cop-btn.is-press{transform:scale(.97);background:var(--lime);color:#13140E;border-color:var(--lime)}
+.rmod-btns .cop-btn:disabled{opacity:.45}
 
 </style>
 <script src="assets/analytics.js" defer></script>
 <script>if(/[?&]draft\b/.test(location.search))document.documentElement.classList.add("draft")</script>
 <link rel="stylesheet" href="assets/copdemo.css?v=24">
-<script src="assets/copdemo.js?v=24" defer></script><script src="assets/resmodel.js?v=24" defer></script>
+<script src="assets/copdemo.js?v=24" defer></script><script src="assets/resmodel.js?v=25" defer></script>
 </head>
 <body class="has-toc">
 <div class="arrive" id="arrive" aria-hidden="true"><b id="arriveL"></b></div>
@@ -1568,7 +1586,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 </header>
 
 <div id="case"><main>
-<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Secondary research</a></li><li><a href="#pushback">Proposal and pushback</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#need">The need</a></li><li><a href="#road">One press back</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#options">Popup or minimal cue</a></li><li><a href="#results">Results</a></li><li><a href="#regulation">DCAS</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
+<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Secondary research</a></li><li><a href="#pushback">Proposal and pushback</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#road">To-be journey</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#need">The need</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#options">Popup or minimal cue</a></li><li><a href="#results">Results</a></li><li><a href="#regulation">DCAS</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
 <!-- HERO -->
 <div class="hero hero--wide">
   <div class="wrap hero-grid hero-grid--one">
@@ -1669,12 +1687,12 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       </div>
       <div class="q-side">
         <p class="q-lead" data-r>The feature was already late. The program team asked me to implement it on our existing architecture, using BMW's shared product specifications.</p>
-        <p class="sub-lede" data-r>The expectation was quick delivery, without reinventing the wheel. In BMW's Auto mode, the set speed changes to every new limit, and nothing on the cluster tells the driver how to reject it.</p>
+        <p class="sub-lede" data-r>The expectation was quick delivery, without reinventing the wheel: copy the same solution, adapted for Stellantis steering wheel controls, activation and deactivation, and settings. In BMW's Auto mode, the set speed changes to every new limit, and nothing on the cluster tells the driver how to reject it.</p>
       </div>
     </div>
     <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Context and constraints</span><span class="more-h">Business needs, users, budget, guardrail</span></summary><div class="more-b">
       <dl class="ctx-list">
-        <div><dt>Business needs</dt><dd>Competitors ship an Auto mode, and regulation is putting speed assistance in every new car.</dd></div>
+        <div><dt>Business needs</dt><dd>Competitors ship an Auto mode.</dd></div>
         <div><dt>Target users</dt><dd>Drivers already using our Adaptive Cruise, and drivers who have never tried it.</dd></div>
         <div class="hard"><dt>Budget</dt><dd>No new steering wheel button. No major cluster framework tear-up.</dd></div>
         <div class="hard"><dt>Dev constraints</dt><dd>The existing ACC HMI and switches. Cluster space is shared with dozens of features.</dd></div>
@@ -1747,7 +1765,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       <p class="mono">What I heard back, paraphrased</p>
       <ol>
         <li><span class="hd-n">01</span><q>None of the competitors do it.</q></li>
-        <li><span class="hd-n">02</span><q>We already do this for another feature (Intelligent Speed Limiter) in another market.</q></li>
+        <li><span class="hd-n">02</span><q>We already ship Auto mode with no HMI for the Speed Limiter in another market. This is similar.</q></li>
         <li><span class="hd-n">03</span><q>Let's not be the only ones on an island.</q></li>
       </ol>
     </div>
@@ -1776,21 +1794,10 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       <p>From J.D. Power verbatims, social listening, owner forums and video comments about competitors' intelligent cruise, set on a road the team knows. Thoughts on the map are paraphrased.</p></div></details>
   </div>
 </section>
-
-<section id="need" data-group="problem">
-  <div class="wrap">
-    <h2 class="sub-h" data-r>The need</h2>
-    <div class="needs" data-r><span class="mono">Need statement, in scope</span>
-      <div class="needs-row"><p class="n-box">Jordan</p><span class="n-join">needs a way to</span><p class="n-box">undo an unwanted speed limit change in one press</p><span class="n-join">so that</span><p class="n-box">he keeps pace with traffic when the detected limit is wrong or unrealistic</p></div>
-      <p class="fine">We identified several needs for the feature, such as trusting the system's speed decisions. This is the one in scope for this case study.</p>
-    </div>
-    <div class="hmw" data-r><span class="mono">How might we</span><p>How might we let drivers return to their previous speed without new hardware, a cluster redesign, or annoying existing ACC drivers?</p></div>
-  </div>
-</section>
 <!-- the commute, in motion --><section id="road" data-group="problem">
   <div class="wrap">
-    <h2 class="sub-h" data-r>One press back, on the same commute</h2>
-    <p class="sub-lede" data-r>The same Detroit scenario as the journey map, in Auto mode. Switch between no way to reject and one press back to compare.</p>
+    <h2 class="sub-h" data-r>To-be journey: one press back</h2>
+    <p class="sub-lede" data-r>My proposal, on the same Detroit commute as the journey map. Switch between the briefed design and one press back to compare.</p>
         <div class="sim2" data-r>
       <div class="sim2-road" id="s2Road" aria-label="Freeway traffic at 70 mph passes a 55 mph sign. In Auto mode, one car brakes and the cars behind it have to brake too." role="img">
         <div class="edge" style="top:72px"></div><div class="lane" id="s2Lane" style="top:152px"></div><div class="edge" style="top:232px"></div>
@@ -1853,6 +1860,18 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
   </div>
 </section>
 
+<section id="need" data-group="alignment">
+  <div class="wrap">
+    <h2 class="sub-h" data-r>The need, confirmed</h2>
+    <p class="sub-lede" data-r>With the design group's decision, the need behind the rejection interaction was confirmed in scope, along with the question that shaped the design.</p>
+    <div class="needs" data-r><span class="mono">Need statement, in scope</span>
+      <div class="needs-row"><p class="n-box">Jordan</p><span class="n-join">needs a way to</span><p class="n-box">undo an unwanted speed limit change in one press</p><span class="n-join">so that</span><p class="n-box">he keeps pace with traffic when the detected limit is wrong or unrealistic</p></div>
+      <p class="fine">We identified several needs for the feature, such as trusting the system's speed decisions. This is the one in scope for this case study.</p>
+    </div>
+    <div class="hmw" data-r><span class="mono">How might we</span><p>How might we let drivers return to their previous speed without new hardware, a cluster redesign, or annoying existing ACC drivers?</p></div>
+  </div>
+</section>
+
 <section id="lf" data-group="alignment">
   <div class="wrap">
     <h2 class="sub-h" data-r>HMI logic and flow</h2>
@@ -1877,10 +1896,10 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <p class="sub-lede" data-r>Every state the cluster can be in, and every button press, timeout and limit change between them. This snippet covers Manual mode.</p>
     <button type="button" class="zoom-img flow-zoom" data-zoom-src="assets/icc/released-lf.webp" data-zoom-light aria-label="View the logic and flow snippet full size" data-r><img src="assets/icc/released-lf.webp" alt="A snippet of the logic and flow for Manual mode: about 25 cluster states connected by button presses, timeouts and limit changes" loading="lazy" decoding="async" width="1200" height="524"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button>
 
-    <h3 class="sub-h3 gap" data-r>Auto mode: RES returns to the previous set speed</h3>
-    <p class="sub-lede" data-r>The set speed changes to the new limit and a message shows for five seconds. RES within that time returns to the previous set speed. After it, RES works as in Adaptive Cruise.</p>
+    <h3 class="sub-h3 gap" data-r>Auto mode, from cruise off to a new limit</h3>
+    <p class="sub-lede" data-r>ACC puts cruise in standby with a set speed of --, and SET engages at the current speed. In Auto mode, the set speed then follows a new limit, and a message shows for five seconds. RES within that time returns to the previous set speed.</p>
     <div data-resmodel data-r></div>
-    <p class="fine" data-r>Model on my cluster render, with the traffic removed. Press Play, then RES while the message is up, or let it time out.</p>
+    <p class="fine" data-r>Model on my cluster render, following the logic and flow. Press Play for the happy path, or use ACC, SET and RES yourself.</p>
     <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Auto mode task flow and edge cases</span><span class="more-h">Timeout, matching speed, no sign</span></summary><div class="more-b">    <div class="flow">
       <svg viewBox="0 0 1000 300" role="img" aria-labelledby="tfT"><title id="tfT">Task flow: a new limit changes the set speed, and RES within five seconds returns to the previous set speed</title>
         <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="rgba(244,243,232,.5)"/></marker></defs>
@@ -1959,10 +1978,6 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
         <ul class="list"><li>A green triangle between the speed limit and the set speed. No message</li><li>Reject a change with SET + or SET −</li><li>Same design as BMW, and as our Intelligent Speed Limiter in another market</li></ul>
       </div>
     </div>
-    <div class="stance">
-      <div class="st st-sure" data-r><span class="mono">Where I pushed</span><h3>A way to reject a wrong limit</h3><p>I chose the evidence, the scenario and the forum: owner feedback, the Detroit commute, and the global UX design review.</p></div>
-      <div class="st st-open" data-r><span class="mono">Where I let data decide</span><h3>Popup or minimal cue</h3><p>Option A shipped because it fits the existing popup framework. For the North Star, I tested it against the BMW-like design and let the results set the direction.</p></div>
-    </div>
   </div>
 </section>
 
@@ -1980,11 +1995,11 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <ol class="stats-row">
       <li data-r><b>9<small>of 29</small></b><p>failed to ignore a speed change with Option B.</p></li>
       <li data-r><b>6</b><p>never noticed Option B's green triangle.</p></li>
-      <li data-r><b>10<small>of 29</small></b><p>said, unprompted, that A's messages helped them understand.</p></li>
+      <li data-r><b>20<small>of 29</small></b><p>said Option A's message helped them understand the rejection HMI, and found it useful.</p></li>
     </ol>
     <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">What participants said about Option A</span><span class="more-h">What worked, what to improve</span></summary><div class="more-b">
       <div class="cols-2 sides">
-        <div><h3>What worked</h3><ul class="list"><li>10 of 29 said the messages helped them understand the system</li><li>“It's nice, big, bold and placed at the center.” (Participant 29)</li></ul></div>
+        <div><h3>What worked</h3><ul class="list"><li>20 of 29 said the message helped them understand the rejection HMI, and found it useful</li><li>“It's nice, big, bold and placed at the center.” (Participant 29)</li></ul></div>
         <div><h3>What to improve</h3><ul class="list"><li>7 of 29 said the message disappeared before they could read it</li><li>Once drivers know RES rejects a change, they may stop reading the message</li><li>7 of 29 liked Option B's minimal layout with no popups</li></ul></div>
       </div></div></details>
   </div>
@@ -2000,7 +2015,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 <!-- 5 · WHAT'S NEXT -->
 <section id="next" data-group="next" class="ch-open">
   <div class="wrap">
-    <div class="ch-head"><p class="mono ch-k" data-r>What's next</p><h2 data-split class="ch-h">Next architecture: no popups</h2><p class="ch-lede" data-r>Drivers valued the message, but not a popup on every change. The next architecture moves the guidance next to the set speed and keeps the popup area free.</p></div>
+    <div class="ch-head"><p class="mono ch-k" data-r>What's next</p><h2 data-split class="ch-h">Next architecture: no popups</h2><p class="ch-lede" data-r>The key takeaway from the study: people want to see the rejection HMI, but popups could be simplified to reduce annoyance and keep that space for higher priority communication. The next architecture moves the guidance next to the set speed.</p></div>
     <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How it got into upcoming releases</span><span class="more-h">Study report, global UX alignment</span></summary><div class="more-b"><p>After a global UX alignment on the study report, I specified this for the next architecture. It needs a new cluster framework, so it couldn't go into the current release. I've pushed it into upcoming releases.</p></div></details>
   </div>
 </section>
@@ -2008,6 +2023,11 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 <section id="arch" data-group="next">
   <div class="wrap">
     <h2 class="sub-h" data-r>Today vs North Star</h2>
+    <ul class="evid" data-r>
+      <li><span class="mono">Wants to see it</span><p>“It's nice, big, bold and placed at the center.”<small>Participant 29, on Option A's message</small></p></li>
+      <li><span class="mono">Too fast</span><p>7 of 29 said the message disappeared before they could read it.</p></li>
+      <li><span class="mono">Less is more</span><p>7 of 29 liked Option B's minimal layout with no popups.</p></li>
+    </ul>
     <div class="ns-stack">
       <figure class="ns-cl" data-r><figcaption><span class="mono">Today, Auto mode</span>Entering an 80 zone: the message uses the popup area, beside the driver assistance view.</figcaption><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async"></figure>
       <figure class="ns-cl ns-cl--star" data-r><figcaption><span class="mono">North Star, Auto mode</span>RES to recall 70 sits under the speed limit sign, with a green triangle to the set speed. The popup area stays free.</figcaption><img class="hmi-img" src="assets/icc/hmi-north-star.webp?v=24" alt="North Star on the cluster, entering an 80 zone: the set speed of 80 in green with a green triangle from the outlined speed limit sign, the telltale, and RES to recall 70 under the sign. No popup" width="2094" height="751" loading="lazy" decoding="async"></figure>
@@ -2020,10 +2040,9 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
   <div class="wrap">
     <h2 class="sub-h" data-r>Learnings</h2>
     <ol class="learn">
-      <li data-r><h3>A local scenario made it concrete</h3><p>Competitor complaints set the context. A road the team drives every day turned them into our problem.</p></li>
       <li data-r><h3>Evidence builds allies</h3><p>Industry data and owner feedback turned one voice for the driver into a majority vote and the director's support.</p></li>
+      <li data-r><h3>Use journey maps to show complex problems and align</h3><p>Competitor complaints set the context. A journey on a road the team drives every day turned them into our problem.</p></li>
       <li data-r><h3>Push on the need, test the solution</h3><p>I held firm on a way to reject. For how to show it, I ran a study against the BMW-like design.</p></li>
-      <li data-r><h3>Imperfect data needs an override</h3><p>Detection is wrong on 1 in 10 to 1 in 4 limit changes in real-world tests, so Auto mode needs a one-press way back.</p></li>
     </ol>
   </div>
 </section>
