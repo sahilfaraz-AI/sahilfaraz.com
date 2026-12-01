@@ -6,13 +6,13 @@
   var TT = '<svg viewBox="0 0 14 26" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7" r="3.3" fill="currentColor"/><rect x="6" y="13" width="2" height="12" rx="1" fill="currentColor"/></svg>';
   var SIM = 1.5, PPM = 7, CAR_X = 150, CAR_W = 120, CAR_H = 65, COP_W = 150, COP_H = 62, CAR_MID = CAR_X + CAR_W / 2, LANE_Y = 192 - CAR_H, SHOULDER_Y = 74 - CAR_H, COP_Y = 74 - COP_H;
   var BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^/]*$/, '') : 'assets/';
-  /* the other car: a generic silver hatchback, so it never reads as a second host vehicle */
+  /* the other car: a generic silver hatchback, facing the same way as the host, so it never reads as a second host vehicle */
   var SEDAN = '<svg width="' + CAR_W + '" height="' + CAR_H + '" viewBox="0 0 120 65" aria-hidden="true">' +
-    '<ellipse cx="60" cy="60" rx="54" ry="3.5" fill="rgba(0,0,0,.45)"/>' +
+    '<ellipse cx="60" cy="60" rx="54" ry="3.5" fill="rgba(0,0,0,.45)"/><g transform="translate(120 0) scale(-1 1)">' +
     '<path d="M6 50 L6 40 Q7 33 16 31 L36 28 L50 17 Q54 14 60 14 L84 14 Q91 14 96 19 L106 29 Q114 31 115 38 L115 50 Z" fill="#9AA6B2"/>' +
     '<path d="M53 19 Q56 17 60 17 L71 17 L71 29 L41 29 Z" fill="#20262C"/><path d="M75 17 L84 17 Q89 17 93 21 L101 29 L75 29 Z" fill="#20262C"/>' +
-    '<rect x="6" y="40" width="109" height="4" fill="#7D8995"/><rect x="108" y="34" width="7" height="4" rx="1.5" fill="#F4F3E8"/><rect x="6" y="34" width="5" height="4" rx="1.5" fill="#D62E2E"/>' +
-    '<circle cx="28" cy="51" r="10" fill="#111"/><circle cx="28" cy="51" r="4.5" fill="#6B737B"/><circle cx="93" cy="51" r="10" fill="#111"/><circle cx="93" cy="51" r="4.5" fill="#6B737B"/></svg>';
+    '<rect x="6" y="40" width="109" height="4" fill="#7D8995"/><rect x="108" y="34" width="7" height="4" rx="1.5" fill="#D62E2E"/><rect x="6" y="34" width="5" height="4" rx="1.5" fill="#F4F3E8"/>' +
+    '<circle cx="28" cy="51" r="10" fill="#111"/><circle cx="28" cy="51" r="4.5" fill="#6B737B"/><circle cx="93" cy="51" r="10" fill="#111"/><circle cx="93" cy="51" r="4.5" fill="#6B737B"/></g></svg>';
   var SIGN_AT = 70, END_AT = 190;
 
   function tpl(fixed) {

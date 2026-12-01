@@ -4102,11 +4102,16 @@ a:focus-visible > .ic, button:focus-visible > .ic { animation: icNudge .5s var(-
 @media (prefers-reduced-motion: reduce) {
   .btn:active, .copy-btn:active, .af-btn:active, .site-nav a:active, .nav-cta:active, .lb-btn:active, .clu__btn:active, .seg button:active { transform: none; }
 }
+
+/* V24: selected text is dark on the highlight everywhere, SVG text included */
+::selection { background: var(--lime); color: #13140E; -webkit-text-fill-color: #13140E; }
+[data-theme] ::selection { background: var(--accent, var(--lime)); color: #13140E; -webkit-text-fill-color: #13140E; }
+svg text::selection, svg tspan::selection { fill: #13140E; }
 </style>
 <script src="assets/analytics.js" defer></script>
 <link rel="stylesheet" href="assets/scout.css">
-<link rel="stylesheet" href="assets/copdemo.css?v=23">
-<script src="assets/copdemo.js?v=23" defer></script>
+<link rel="stylesheet" href="assets/copdemo.css?v=24">
+<script src="assets/copdemo.js?v=24" defer></script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -4577,7 +4582,6 @@ a:focus-visible > .ic, button:focus-visible > .ic { animation: icNudge .5s var(-
     <div class="wrap resume__wrap">
       <div class="resume__side">
         <h2 id="resume-h" class="sec-title" data-split>Resume</h2>
-        <p class="resume__lede">One page: experience, education and the numbers behind them.</p>
         <div class="resume__ctas">
           <a class="btn btn--accent" href="Sahil_Faraz_Resume.pdf" download="Sahil_Faraz_Resume.pdf"><span class="btn__label">Download PDF</span><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></a>
         </div>

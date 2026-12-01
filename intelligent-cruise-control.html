@@ -1499,12 +1499,42 @@ button:active,.rm-pill:active,.jm-zoom:active,.cop-btn:active{transform:scale(.9
 button,.rm-pill,.jm-zoom,.cop-btn{transition:transform .16s var(--ease-ui),background-color .2s ease,border-color .2s ease,color .2s ease}
 .zoom-img:active{transform:none}
 @media (prefers-reduced-motion:reduce){button:active,.rm-pill:active,.jm-zoom:active,.cop-btn:active{transform:none}}
+/* V24: Auto mode logic model on the cluster render */
+@font-face{font-family:"Cluster Sans";src:url(assets/icc/cluster-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}
+.rmod{--c-bg:#0D0E09;--c-card:#1A1B14;--c-green:#7EDB5A;--c-ink:#F4F3E8;--c-ink3:#A3A296;--c-line:rgba(244,243,232,.14);display:grid;gap:14px;margin:18px 0 10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#0D0E09}
+.rmod-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rmod-title{margin:0;display:grid;gap:4px;font:700 16px/1.2 var(--f-sans);color:var(--ink)}
+.rmod-k{font:var(--eyebrow);letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.rmod-btns{display:flex;gap:8px}
+.rmod-stage{border-radius:10px;overflow:hidden;background:#000}
+.rmod-stage svg{display:block;width:100%;height:auto}
+.rmod svg text{font-family:"Cluster Sans","Open Sans",sans-serif}
+.rmod-pop{opacity:0;transition:opacity .2s var(--ease)}
+.rmod-pop.is-on{opacity:1}
+.rmod-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:start}
+.rmod-win{display:grid;gap:8px;min-width:150px;padding-top:4px}
+.rmod-win-l{font:var(--eyebrow);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.rmod-bar{display:block;height:4px;border-radius:2px;background:rgba(244,243,232,.14);overflow:hidden}
+.rmod-bar i{display:block;height:100%;background:var(--lime);transform-origin:left center;transform:scaleX(0)}
+.rmod-msg{margin:0;font:400 15px/1.5 var(--f-sans);color:var(--ink-2);min-height:4.5em}
+.rmod-msg b{color:var(--ink);font-weight:600;margin-right:4px}
+.rmod-msg b.is-ok{color:var(--c-green)}
+.rmod-msg b.is-warn{color:#F2C94C}
+@media (max-width:640px){.rmod{padding:12px}.rmod-foot{grid-template-columns:1fr}}
+/* V24: the logic and flow snippet opens full size */
+.zoom-img.flow-zoom{max-width:780px;margin:14px 0 8px;background:#fff;border-radius:10px;overflow:hidden}
+.zoom-img.flow-zoom img{display:block;width:100%;height:auto}
+.img-over.is-light{background:rgba(9,10,6,.985)}
+.img-over.is-light img{background:#fff;padding:12px;width:min(1800px,100%);max-height:none}
+/* V24: selected text is dark on the highlight everywhere, SVG text included */
+::selection{background:var(--lime);color:#13140E;-webkit-text-fill-color:#13140E}
+svg text::selection,svg tspan::selection{fill:#13140E}
 
 </style>
 <script src="assets/analytics.js" defer></script>
 <script>if(/[?&]draft\b/.test(location.search))document.documentElement.classList.add("draft")</script>
-<link rel="stylesheet" href="assets/copdemo.css?v=23">
-<script src="assets/copdemo.js?v=23" defer></script>
+<link rel="stylesheet" href="assets/copdemo.css?v=24">
+<script src="assets/copdemo.js?v=24" defer></script><script src="assets/resmodel.js?v=24" defer></script>
 </head>
 <body class="has-toc">
 <div class="arrive" id="arrive" aria-hidden="true"><b id="arriveL"></b></div>
@@ -1538,7 +1568,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 </header>
 
 <div id="case"><main>
-<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li><li><a href="#cluster">Reading the cluster</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Secondary research</a></li><li><a href="#pushback">Proposal and pushback</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#need">The need</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#results">Results</a></li><li><a href="#released">Released</a></li><li><a href="#regulation">DCAS</a></li><li><a href="#road">On the road</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
+<nav class="toc" aria-label="Sections in this case study"><p>Contents</p><ol><li class="tg open" data-g="basics"><a href="#basics">The basics</a><ol><li><a href="#cruise">Cruise control</a></li></ol></li><li class="tg" data-g="question"><a href="#question">The problem space</a><ol><li><a href="#brief">The brief</a></li><li><a href="#data">Secondary research</a></li><li><a href="#pushback">Proposal and pushback</a></li></ol></li><li class="tg" data-g="problem"><a href="#problem">The turning point</a><ol><li><a href="#journey">Journey map</a></li><li><a href="#need">The need</a></li><li><a href="#road">One press back</a></li></ol></li><li class="tg" data-g="alignment"><a href="#alignment">Alignment</a><ol><li><a href="#ideas">Prioritization grid</a></li><li><a href="#review">Design review</a></li><li><a href="#lf">Logic and flow</a></li></ol></li><li class="tg" data-g="validate"><a href="#validate">Validate</a><ol><li><a href="#options">Popup or minimal cue</a></li><li><a href="#results">Results</a></li><li><a href="#regulation">DCAS</a></li></ol></li><li class="tg" data-g="next"><a href="#next">What's next</a><ol><li><a href="#arch">Today vs North Star</a></li><li><a href="#learnings">Learnings</a></li></ol></li></ol></nav>
 <!-- HERO -->
 <div class="hero hero--wide">
   <div class="wrap hero-grid hero-grid--one">
@@ -1560,22 +1590,15 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 <!-- OUTCOME, FOR READERS SHORT ON TIME -->
 <section id="outcome">
   <div class="wrap">
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Short on time? See the outcome first</span><span class="more-h">Results, decision drivers, demo</span></summary><div class="more-b">
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Short on time? See the outcome first</span><span class="more-h">Results and decision drivers</span></summary><div class="more-b">
     <ol class="decide">
       <li><b class="dv dv-bad">Extremely negative</b><div><span class="mono">Competitive benchmark</span><p>Owner feedback on competitors that change the set speed with no way to reject it.</p></div></li>
-      <li><b class="dv">60</b><div><span class="mono">Guerrilla test at the global UX design review</span><p>Colleagues voted, and a clear majority chose a way to reject a wrong limit. The UX director's go-ahead moved the program decision.</p></div></li>
-      <li><b class="dv">5.97<small>vs 4.76</small></b><div><span class="mono">Simulator study</span><p>Ease of following and ignoring limit changes, out of 7: my popup design against a minimal cue.</p></div></li>
+      <li><b class="dv">60</b><div><span class="mono">Guerrilla test at the global UX design review</span><p>Participants voted, and a clear majority chose a way to reject a wrong limit. The UX director's go-ahead moved the program decision.</p></div></li>
+      <li><b class="dv">5.97<small>vs 4.76</small></b><div><span class="mono">Usability test</span><p>Ease of following and ignoring limit changes, out of 7: my popup design against a minimal cue.</p></div></li>
       <li><b class="dv">UN R171</b><div><span class="mono">DCAS regulation</span><p>Keeps a speed change from a new limit under the driver's control, the direction the spec already took.</p></div></li>
     </ol>
     <p class="outcome-line"><span class="mono">Outcome</span><span>Manual mode by default. In Auto mode, one press returns to the previous set speed. Spec released, in development.</span></p>
 
-    <h3 class="sub-h3 gap">Demo: Auto mode</h3>
-    <p class="sub-lede">Adaptive Cruise holds the speed you set. Intelligent Cruise Control in Auto mode changes the set speed to each new limit. Here is the same 80&nbsp;km/h zone with both.</p>
-    <div class="cop-pair">
-      <div data-copdemo="off"></div>
-      <div data-copdemo="auto"></div>
-      <div class="cop-pair-bar"><p>Illustration, not production graphics. While the Auto mode message is up, press RES, the resume button, to return to 70.</p><button type="button" data-cop-replay>Replay both</button></div>
-    </div>
 </div></details>
   </div>
 </section>
@@ -1583,15 +1606,15 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 <section id="process">
   <div class="wrap">
     <div class="trail2" id="trail2" data-r>
-      <svg viewBox="0 0 1180 360" role="img" aria-label="The story in five chapters: the question, the problem, alignment, validate, what's next">
+      <svg viewBox="0 0 1180 360" role="img" aria-label="The story in five chapters: the problem space, the turning point, alignment, validate, what's next">
         <defs><clipPath id="trClip"><rect id="trRect" x="0" y="0" width="1180" height="360"/></clipPath></defs>
         <path id="trPath" d="M0 205 C13.3 205.0 42.4 213.3 80 205 C117.6 196.7 177.1 155.0 226 155 C274.3 155.0 322.9 205.0 371 205 C420.0 205.0 468.6 155.0 517 155 C565.7 155.0 614.3 205.0 663 205 C711.4 205.0 760.0 155.0 809 155 C857.1 155.0 905.7 205.0 954 205 C1002.9 205.0 1062.4 163.3 1100 155 C1137.6 146.7 1166.7 155.0 1180 155" fill="none" stroke="none"/>
         <g id="trBase" class="tread-base"></g>
         <g id="trLit" class="tread-lit" clip-path="url(#trClip)"></g>
-        <g class="stop" data-x="0.1"><circle cx="118" cy="191" r="9"/><text class="n" x="118" y="249" text-anchor="middle">1</text><text class="t" x="118" y="271" text-anchor="middle">The problem space</text><text class="d" x="118" y="291" text-anchor="middle"><tspan x="118" dy="0">What happens when</tspan><tspan x="118" dy="18">the limit is wrong?</tspan></text></g><g class="stop" data-x="0.3"><circle cx="354" cy="203" r="9"/><text class="n" x="354" y="53" text-anchor="middle">2</text><text class="t" x="354" y="75" text-anchor="middle">The turning point</text><text class="d" x="354" y="95" text-anchor="middle"><tspan x="354" dy="0">A 15 mph drop on</tspan><tspan x="354" dy="18">the team’s commute</tspan></text></g><g class="stop" data-x="0.5"><circle cx="590" cy="180" r="9"/><text class="n" x="590" y="249" text-anchor="middle">3</text><text class="t" x="590" y="271" text-anchor="middle">Alignment</text><text class="d" x="590" y="291" text-anchor="middle"><tspan x="590" dy="0">Prioritization, review,</tspan><tspan x="590" dy="18">logic and flow</tspan></text></g><g class="stop" data-x="0.7"><circle cx="826" cy="157" r="9"/><text class="n" x="826" y="53" text-anchor="middle">4</text><text class="t" x="826" y="75" text-anchor="middle">Validate</text><text class="d" x="826" y="95" text-anchor="middle"><tspan x="826" dy="0">Simulator study,</tspan><tspan x="826" dy="18">then DCAS</tspan></text></g><g class="stop" data-x="0.9"><circle cx="1062" cy="169" r="9"/><text class="n" x="1062" y="249" text-anchor="middle">5</text><text class="t" x="1062" y="271" text-anchor="middle">What's next</text><text class="d" x="1062" y="291" text-anchor="middle"><tspan x="1062" dy="0">No popups on the</tspan><tspan x="1062" dy="18">next architecture</tspan></text></g>
+        <g class="stop" data-x="0.1"><circle cx="118" cy="191" r="9"/><text class="n" x="118" y="249" text-anchor="middle">1</text><text class="t" x="118" y="271" text-anchor="middle">The problem space</text><text class="d" x="118" y="291" text-anchor="middle"><tspan x="118" dy="0">A late feature and</tspan><tspan x="118" dy="18">a reference to match</tspan></text></g><g class="stop" data-x="0.3"><circle cx="354" cy="203" r="9"/><text class="n" x="354" y="53" text-anchor="middle">2</text><text class="t" x="354" y="75" text-anchor="middle">The turning point</text><text class="d" x="354" y="95" text-anchor="middle"><tspan x="354" dy="0">A 15 mph drop on</tspan><tspan x="354" dy="18">the team’s commute</tspan></text></g><g class="stop" data-x="0.5"><circle cx="590" cy="180" r="9"/><text class="n" x="590" y="249" text-anchor="middle">3</text><text class="t" x="590" y="271" text-anchor="middle">Alignment</text><text class="d" x="590" y="291" text-anchor="middle"><tspan x="590" dy="0">Prioritization, review,</tspan><tspan x="590" dy="18">logic and flow</tspan></text></g><g class="stop" data-x="0.7"><circle cx="826" cy="157" r="9"/><text class="n" x="826" y="53" text-anchor="middle">4</text><text class="t" x="826" y="75" text-anchor="middle">Validate</text><text class="d" x="826" y="95" text-anchor="middle"><tspan x="826" dy="0">Usability test,</tspan><tspan x="826" dy="18">then DCAS</tspan></text></g><g class="stop" data-x="0.9"><circle cx="1062" cy="169" r="9"/><text class="n" x="1062" y="249" text-anchor="middle">5</text><text class="t" x="1062" y="271" text-anchor="middle">What's next</text><text class="d" x="1062" y="291" text-anchor="middle"><tspan x="1062" dy="0">No popups on the</tspan><tspan x="1062" dy="18">next architecture</tspan></text></g>
       </svg>
     </div>
-    <ol class="trail-list"><li><i>1</i><b>The problem space</b><span>What happens when the limit is wrong?</span></li><li><i>2</i><b>The turning point</b><span>A 15 mph drop on the team’s commute</span></li><li><i>3</i><b>Alignment</b><span>Prioritization, review, logic and flow</span></li><li><i>4</i><b>Validate</b><span>Simulator study, then DCAS</span></li><li><i>5</i><b>What's next</b><span>No popups on the next architecture</span></li></ol>
+    <ol class="trail-list"><li><i>1</i><b>The problem space</b><span>A late feature and a reference to match</span></li><li><i>2</i><b>The turning point</b><span>A 15 mph drop on the team’s commute</span></li><li><i>3</i><b>Alignment</b><span>Prioritization, review, logic and flow</span></li><li><i>4</i><b>Validate</b><span>Usability test, then DCAS</span></li><li><i>5</i><b>What's next</b><span>No popups on the next architecture</span></li></ol>
   </div>
 </section>
 <!-- 0 · THE BASICS -->
@@ -1610,28 +1633,17 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
       <div data-r><span class="mono ch-k">This project</span><h3>Intelligent Cruise Control</h3>
         <dl class="ctx-list cc-list"><div><dt>Detection</dt><dd>Traffic Sign Assist reads the limit from the camera and map data.</dd></div><div><dt>Manual mode</dt><dd>A new limit is a proposal. RES accepts it.</dd></div><div><dt>Auto mode</dt><dd>The set speed changes to each new limit by itself.</dd></div><div><dt>Default</dt><dd>Manual, so drivers stay in control.</dd></div></dl></div>
     </div>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Why the feature exists</span><span class="more-h">Today's Adaptive Cruise journey</span></summary><div class="more-b">
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Why Intelligent Cruise Control was requested</span><span class="more-h">Today's Adaptive Cruise journey, and the two side by side</span></summary><div class="more-b">
       <p class="sub-lede">I plotted the Adaptive Cruise journey early in the project to see where drivers struggle. At every limit change, they press SET&nbsp;+ or SET&nbsp;−, the set speed buttons on the steering wheel, until the speed matches.</p>
       <figure class="jm acc-fig"><svg class="jm-svg acc-svg" viewBox="0 0 1500 628" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="accT accD"><title id="accT">Today’s Adaptive Cruise journey, plotted before Intelligent Cruise</title><desc id="accD">Eight stages from starting the drive to following the limit. Each limit change means pressing SET plus or SET minus by hand. The driver is unhappy when the limit goes up and when following the limit takes many presses, and ends by turning cruise control off.</desc><rect x="0" y="0" width="110" height="56" rx="6" fill="#25261E"/><text x="55.0" y="34.0" class="jm-e" text-anchor="middle">Stages</text><rect x="123.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="123.0" y="52" width="166.5" height="4" rx="2" fill="#7EDB5A"/><text x="206.2" y="33.0" class="jm-ph" text-anchor="middle">Start the drive</text><rect x="295.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="295.5" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="378.8" y="33.0" class="jm-ph" text-anchor="middle">Turn on ACC</text><rect x="468.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="468.0" y="52" width="166.5" height="4" rx="2" fill="#7EDB5A"/><text x="551.2" y="33.0" class="jm-ph" text-anchor="middle">Cruise in the zone</text><rect x="640.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="640.5" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="723.8" y="33.0" class="jm-ph" text-anchor="middle">Limit drops</text><rect x="813.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="813.0" y="52" width="166.5" height="4" rx="2" fill="#F26B5B"/><text x="896.2" y="33.0" class="jm-ph" text-anchor="middle">Limit goes up</text><rect x="985.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="985.5" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="1068.8" y="33.0" class="jm-ph" text-anchor="middle">Traffic is faster</text><rect x="1158.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="1158.0" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="1241.2" y="33.0" class="jm-ph" text-anchor="middle">Resets ACC</text><rect x="1330.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="1330.5" y="52" width="166.5" height="4" rx="2" fill="#F26B5B"/><text x="1413.8" y="33.0" class="jm-ph" text-anchor="middle">Follows the limit</text><line x1="120" y1="116" x2="1500" y2="116" stroke="rgba(244,243,232,.08)" stroke-dasharray="3 6"/><text x="0.0" y="121.0" class="jm-s" text-anchor="start">Happy</text><line x1="120" y1="181" x2="1500" y2="181" stroke="rgba(244,243,232,.08)" stroke-dasharray="3 6"/><text x="0.0" y="186.0" class="jm-s" text-anchor="start">Neutral</text><line x1="120" y1="246" x2="1500" y2="246" stroke="rgba(244,243,232,.08)" stroke-dasharray="3 6"/><text x="0.0" y="251.0" class="jm-s" text-anchor="start">Unhappy</text><path class="jm-line" d="M206.2 116.0 C263.8 137.7 321.2 181.0 378.8 181.0 C436.2 181.0 493.8 116.0 551.2 116.0 C608.8 116.0 666.2 159.3 723.8 181.0 C781.2 202.7 838.8 246.0 896.2 246.0 C953.8 246.0 1011.2 181.0 1068.8 181.0 C1126.2 181.0 1183.8 181.0 1241.2 181.0 C1298.8 181.0 1356.2 224.3 1413.8 246.0" fill="none" stroke="#EBFC72" stroke-width="3" stroke-linecap="round"/><circle cx="206.2" cy="116" r="19" fill="#7EDB5A"/><svg x="193.2" y="103.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 15C10 16 11 16.5 12 16.5C13 16.5 14 16 15 15"/></svg><circle cx="378.8" cy="181" r="19" fill="#F2C14E"/><svg x="365.8" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="551.2" cy="116" r="19" fill="#7EDB5A"/><svg x="538.2" y="103.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 15C10 16 11 16.5 12 16.5C13 16.5 14 16 15 15"/></svg><circle cx="723.8" cy="181" r="19" fill="#F2C14E"/><svg x="710.8" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="896.2" cy="246" r="19" fill="#F26B5B"/><svg x="883.2" y="233.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 17C10 16 11 15.5 12 15.5C13 15.5 14 16 15 17"/></svg><circle cx="1068.8" cy="181" r="19" fill="#F2C14E"/><svg x="1055.8" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="1241.2" cy="181" r="19" fill="#F2C14E"/><svg x="1228.2" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="1413.8" cy="246" r="19" fill="#F26B5B"/><svg x="1400.8" y="233.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 17C10 16 11 15.5 12 15.5C13 15.5 14 16 15 17"/></svg><rect x="0" y="284" width="1500" height="92" rx="8" fill="#17180F"/><text x="16.0" y="335.0" class="jm-e" text-anchor="start">Doing</text><rect x="0" y="384" width="1500" height="92" rx="8" fill="#17180F"/><text x="16.0" y="435.0" class="jm-e" text-anchor="start">Thinking</text><rect x="0" y="484" width="1500" height="92" rx="8" fill="rgba(242,107,91,.09)"/><text x="16.0" y="535.0" class="jm-e" text-anchor="start">Pain points</text><text x="206.2" y="321.0" class="jm-b" text-anchor="middle">Starts the car</text><text x="206.2" y="341.0" class="jm-b" text-anchor="middle">and drives off</text><text x="206.2" y="421.0" class="jm-q" text-anchor="middle">“Let’s get home quickly</text><text x="206.2" y="441.0" class="jm-q" text-anchor="middle">but comfortably.”</text><text x="206.2" y="531.0" class="jm-s" text-anchor="middle">None</text><text x="378.8" y="321.0" class="jm-b" text-anchor="middle">Presses ACC, sets</text><text x="378.8" y="341.0" class="jm-b" text-anchor="middle">speed with SET + / −</text><text x="378.8" y="421.0" class="jm-q" text-anchor="middle">“Okay, let me match</text><text x="378.8" y="441.0" class="jm-q" text-anchor="middle">the traffic speed.”</text><text x="378.8" y="521.0" class="jm-b" text-anchor="middle">Button presses</text><text x="378.8" y="541.0" class="jm-b" text-anchor="middle">while driving</text><text x="551.2" y="321.0" class="jm-b" text-anchor="middle">Drives with</text><text x="551.2" y="341.0" class="jm-b" text-anchor="middle">ACC on</text><text x="551.2" y="421.0" class="jm-q" text-anchor="middle">“It’s working fine,</text><text x="551.2" y="441.0" class="jm-q" text-anchor="middle">holding speed.”</text><text x="551.2" y="531.0" class="jm-s" text-anchor="middle">None</text><text x="723.8" y="321.0" class="jm-b" text-anchor="middle">Taps SET − until</text><text x="723.8" y="341.0" class="jm-b" text-anchor="middle">it matches</text><text x="723.8" y="421.0" class="jm-q" text-anchor="middle">“I should slow down.</text><text x="723.8" y="441.0" class="jm-q" text-anchor="middle">Don’t want a ticket.”</text><text x="723.8" y="521.0" class="jm-b" text-anchor="middle">Manual speed</text><text x="723.8" y="541.0" class="jm-b" text-anchor="middle">changes</text><text x="896.2" y="321.0" class="jm-b" text-anchor="middle">Taps SET + many</text><text x="896.2" y="341.0" class="jm-b" text-anchor="middle">times to speed up</text><text x="896.2" y="421.0" class="jm-q" text-anchor="middle">“Why can’t it just</text><text x="896.2" y="441.0" class="jm-q" text-anchor="middle">adapt to the limit?”</text><text x="896.2" y="521.0" class="jm-bad" text-anchor="middle">Repetitive effort,</text><text x="896.2" y="541.0" class="jm-bad" text-anchor="middle">lost trust</text><text x="1068.8" y="321.0" class="jm-b" text-anchor="middle">Presses the gas</text><text x="1068.8" y="341.0" class="jm-b" text-anchor="middle">to keep up</text><text x="1068.8" y="421.0" class="jm-q" text-anchor="middle">“This zone says 100,</text><text x="1068.8" y="441.0" class="jm-q" text-anchor="middle">everyone’s doing 120.”</text><text x="1068.8" y="521.0" class="jm-b" text-anchor="middle">Legal limit doesn’t</text><text x="1068.8" y="541.0" class="jm-b" text-anchor="middle">match traffic</text><text x="1241.2" y="321.0" class="jm-b" text-anchor="middle">Taps SET to cruise</text><text x="1241.2" y="341.0" class="jm-b" text-anchor="middle">at current speed</text><text x="1241.2" y="421.0" class="jm-q" text-anchor="middle">“The point of ACC was</text><text x="1241.2" y="441.0" class="jm-q" text-anchor="middle">not using the pedal.”</text><text x="1241.2" y="521.0" class="jm-b" text-anchor="middle">Updating the set</text><text x="1241.2" y="541.0" class="jm-b" text-anchor="middle">speed again</text><text x="1413.8" y="321.0" class="jm-b" text-anchor="middle">SET + / − again,</text><text x="1413.8" y="341.0" class="jm-b" text-anchor="middle">then turns ACC off</text><text x="1413.8" y="421.0" class="jm-q" text-anchor="middle">“So many presses to</text><text x="1413.8" y="441.0" class="jm-q" text-anchor="middle">follow the limit.”</text><text x="1413.8" y="521.0" class="jm-bad" text-anchor="middle">No one-press way</text><text x="1413.8" y="541.0" class="jm-bad" text-anchor="middle">to follow the limit</text><text x="1500.0" y="606.0" class="jm-f" text-anchor="end">Plotted early in the project to understand today’s Adaptive Cruise journey. Thoughts are paraphrased.</text></svg></figure>
-      <p class="acc-need">The need behind Intelligent Cruise Control: a set speed that follows the limit, without the button presses.</p></div></details>
-  </div>
-</section>
-
-<section id="cluster" data-group="basics">
-  <div class="wrap">
-    <h2 class="sub-h" data-r>Reading the cluster</h2>
-    <p class="sub-lede" data-r>On the right of the cluster: the speed limit sign the car detects, the vehicle speed in large numbers, and the set speed in green. The lollipop next to the set speed is the speed limit telltale.</p>
-    <div class="tt-pair">
-      <figure data-r><img class="tt-img" src="assets/icc/hmi-tt-white.webp" alt="Speed panel: limit 80, vehicle speed 70, set speed 70, white telltale" width="350" height="345" loading="lazy" decoding="async"><figcaption><span class="mono">White telltale</span><b>On, one press away</b>The set speed is the driver's own, here 70 in an 80 zone. One press on RES follows the limit.</figcaption></figure>
-      <figure data-r><img class="tt-img" src="assets/icc/hmi-tt-green.webp" alt="Speed panel: limit 80, vehicle speed 80, set speed 80, green telltale" width="350" height="345" loading="lazy" decoding="async"><figcaption><span class="mono">Green telltale</span><b>Following the limit</b>The set speed equals the detected limit, here 80.</figcaption></figure>
-    </div>
-    <h3 class="sub-h3 gap" data-r>When the limit changes</h3>
-    <p class="sub-lede" data-r>A message shows in the popup area for five seconds. What it says depends on the mode.</p>
-    <div class="pop-pair">
-      <figure data-r><figcaption><span class="mono">Manual mode, the default</span>Still at 70. RES accepts 80. Doing nothing keeps 70.</figcaption><img class="hmi-img" src="assets/icc/hmi-manual-popup.webp" alt="Manual mode: the popup reads Speed zone detected, to accept press RES, while the set speed stays at 70 with a white telltale" width="2117" height="743" loading="lazy" decoding="async"></figure>
-      <figure data-r><figcaption><span class="mono">Auto mode</span>Already at 80. RES within five seconds returns to 70. This message is what this case study is about.</figcaption><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" loading="lazy" decoding="async"></figure>
-    </div>
-    <p class="fine" data-r>Cluster renders from my HMI proposal. The white and Manual mode states are edited from the same render.</p>
+      <p class="acc-need">The need behind Intelligent Cruise Control: a set speed that follows the limit, without the button presses.</p>
+    <h3 class="sub-h3 gap">Adaptive Cruise and Auto mode, side by side</h3>
+    <p class="sub-lede">Adaptive Cruise holds the speed you set. Intelligent Cruise Control in Auto mode changes the set speed to each new limit. Here is the same 80&nbsp;km/h zone with both, entering from 70.</p>
+    <div class="cop-pair">
+      <div data-copdemo="off"></div>
+      <div data-copdemo="auto"></div>
+      <div class="cop-pair-bar"><p>Illustration, not production graphics. While the Auto mode message is up, press RES, the resume button, to return to 70.</p><button type="button" data-cop-replay>Replay both</button></div>
+    </div></div></details>
   </div>
 </section>
 <!-- 1 · THE PROBLEM SPACE -->
@@ -1775,6 +1787,27 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <div class="hmw" data-r><span class="mono">How might we</span><p>How might we let drivers return to their previous speed without new hardware, a cluster redesign, or annoying existing ACC drivers?</p></div>
   </div>
 </section>
+<!-- the commute, in motion --><section id="road" data-group="problem">
+  <div class="wrap">
+    <h2 class="sub-h" data-r>One press back, on the same commute</h2>
+    <p class="sub-lede" data-r>The same Detroit scenario as the journey map, in Auto mode. Switch between no way to reject and one press back to compare.</p>
+        <div class="sim2" data-r>
+      <div class="sim2-road" id="s2Road" aria-label="Freeway traffic at 70 mph passes a 55 mph sign. In Auto mode, one car brakes and the cars behind it have to brake too." role="img">
+        <div class="edge" style="top:72px"></div><div class="lane" id="s2Lane" style="top:152px"></div><div class="edge" style="top:232px"></div>
+        <div class="s-sign" id="s2Sign">55</div>
+      </div>
+      <div class="controls" style="margin-top:14px">
+        <div class="seg" role="group" aria-label="Scenario"><button aria-pressed="true" data-s2="auto">No way to reject</button><button aria-pressed="false" data-s2="manual">One press back</button></div>
+        <button id="s2Play">Replay</button>
+      </div>
+      <div class="legend2"><span><i style="background:#e9edf0;box-shadow:0 0 0 2px #7EDB5A"></i>Car with Intelligent Cruise in Auto mode</span><span><i style="background:#F26B5B"></i>Brakes hard, and is angry</span><span><i style="background:#F2A65A"></i>Has to brake too</span></div>
+      <div class="sim2-out">
+        <div class="card act" id="s2cA"><span class="mono">No way to reject</span><p>The car brakes to 55 while traffic stays at 70, and the drivers behind brake too.</p></div>
+        <div class="card dim" id="s2cM"><span class="mono">One press back</span><p>The cluster says to press RES. One press, and the car returns to 70 with traffic.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 3 · ALIGNMENT -->
 <section id="alignment" data-group="alignment" class="ch-open">
   <div class="wrap">
@@ -1825,15 +1858,29 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <h2 class="sub-h" data-r>HMI logic and flow</h2>
     <p class="sub-lede" data-r>My deliverable: every state, button press and timeout, drawn with cluster graphics for engineering and UI design.</p>
 
+
+    <h3 class="sub-h3 gap" data-r>Reading the cluster</h3>
+    <p class="sub-lede" data-r>On the right of the cluster: the speed limit sign the car detects, the vehicle speed in large numbers, and the set speed in green. The lollipop next to the set speed is the speed limit telltale.</p>
+    <div class="tt-pair">
+      <figure data-r><img class="tt-img" src="assets/icc/hmi-tt-white.webp" alt="Speed panel: limit 80, vehicle speed 70, set speed 70, white telltale" width="350" height="345" loading="lazy" decoding="async"><figcaption><span class="mono">White telltale</span><b>On, one press away</b>The set speed is the driver's own, here 70 in an 80 zone. One press on RES follows the limit.</figcaption></figure>
+      <figure data-r><img class="tt-img" src="assets/icc/hmi-tt-green.webp" alt="Speed panel: limit 80, vehicle speed 80, set speed 80, green telltale" width="350" height="345" loading="lazy" decoding="async"><figcaption><span class="mono">Green telltale</span><b>Following the limit</b>The set speed equals the detected limit, here 80.</figcaption></figure>
+    </div>
+    <h3 class="sub-h3 gap" data-r>When the limit changes</h3>
+    <p class="sub-lede" data-r>A message shows in the popup area for five seconds. What it says depends on the mode.</p>
+    <div class="pop-pair">
+      <figure data-r><figcaption><span class="mono">Manual mode, the default</span>Still at 70. RES accepts 80. Doing nothing keeps 70.</figcaption><img class="hmi-img" src="assets/icc/hmi-manual-popup.webp" alt="Manual mode: the popup reads Speed zone detected, to accept press RES, while the set speed stays at 70 with a white telltale" width="2117" height="743" loading="lazy" decoding="async"></figure>
+      <figure data-r><figcaption><span class="mono">Auto mode</span>Already at 80. RES within five seconds returns to 70. This message is what this case study is about.</figcaption><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" loading="lazy" decoding="async"></figure>
+    </div>
+    <p class="fine" data-r>Cluster renders from my HMI proposal. The white and Manual mode states are edited from the same render.</p>
+
+    <h3 class="sub-h3 gap" data-r>The logic and flow document</h3>
+    <p class="sub-lede" data-r>Every state the cluster can be in, and every button press, timeout and limit change between them. This snippet covers Manual mode.</p>
+    <button type="button" class="zoom-img flow-zoom" data-zoom-src="assets/icc/released-lf.webp" data-zoom-light aria-label="View the logic and flow snippet full size" data-r><img src="assets/icc/released-lf.webp" alt="A snippet of the logic and flow for Manual mode: about 25 cluster states connected by button presses, timeouts and limit changes" loading="lazy" decoding="async" width="1200" height="524"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button>
+
     <h3 class="sub-h3 gap" data-r>Auto mode: RES returns to the previous set speed</h3>
     <p class="sub-lede" data-r>The set speed changes to the new limit and a message shows for five seconds. RES within that time returns to the previous set speed. After it, RES works as in Adaptive Cruise.</p>
-    <div class="ffl" data-r>
-      <figure><div class="mc" aria-hidden="true"><div class="mc-row"><span class="mc-sign">70</span><div class="mc-sp"><b>70</b><span class="mc-set"><svg><use href="#i-tt"/></svg>70 <small>km/h</small></span></div></div></div><figcaption>Cruising at 70</figcaption></figure>
-      <span class="ffl-a" aria-hidden="true"><b>New limit</b>→</span>
-      <figure><div class="mc" aria-hidden="true"><div class="mc-pop"><span class="mc-sign">80</span>To resume previous set speed, press RES</div><div class="mc-row"><span class="mc-sign">80</span><div class="mc-sp"><b>80</b><span class="mc-set"><svg><use href="#i-tt"/></svg>80 <small>km/h</small></span></div></div></div><figcaption>Adopts 80, message for 5 s</figcaption></figure>
-      <span class="ffl-a" aria-hidden="true"><b>RES within 5 s</b>→</span>
-      <figure><div class="mc hl" aria-hidden="true"><div class="mc-row"><span class="mc-sign">80</span><div class="mc-sp"><b>70</b><span class="mc-set"><svg style="color:#F4F3E8"><use href="#i-tt"/></svg>70 <small>km/h</small></span></div></div></div><figcaption>Back to the previous set speed</figcaption></figure>
-    </div>
+    <div data-resmodel data-r></div>
+    <p class="fine" data-r>Model on my cluster render, with the traffic removed. Press Play, then RES while the message is up, or let it time out.</p>
     <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Auto mode task flow and edge cases</span><span class="more-h">Timeout, matching speed, no sign</span></summary><div class="more-b">    <div class="flow">
       <svg viewBox="0 0 1000 300" role="img" aria-labelledby="tfT"><title id="tfT">Task flow: a new limit changes the set speed, and RES within five seconds returns to the previous set speed</title>
         <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="rgba(244,243,232,.5)"/></marker></defs>
@@ -1879,12 +1926,30 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
         <text class="elab" x="690" y="288">keep own speed</text>
       </svg>
     </div></div></details>
+<details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">What changed in the spec, and why</span><span class="more-h">Three decisions</span></summary><div class="more-b">
+      <div class="chg">
+        <div class="chg-row chg-head"><span>What we knew</span><span></span><span>What's in the spec</span></div>
+        <div class="chg-row"><p>Product leaned toward Auto only, like competitors. Owner feedback on competitors was extremely negative.</p><span class="arrow" aria-hidden="true">→</span><p class="to"><b>Manual is the factory default.</b> Drivers accept each new limit, or keep their speed.</p></div>
+        <div class="chg-row"><p>Some drivers do want the car to adapt by itself.</p><span class="arrow" aria-hidden="true">→</span><p class="to"><b>Auto is a choice.</b> RES within five seconds returns to the previous set speed.</p></div>
+        <div class="chg-row"><p>No competitor told drivers how to accept a limit or go back.</p><span class="arrow" aria-hidden="true">→</span><p class="to"><b>A message on each change.</b> It says what changed and which button undoes it.</p></div>
+      </div></div></details>
+  </div>
+</section>
+<!-- 4 · VALIDATE -->
+<section id="validate" data-group="validate" class="ch-open">
+  <div class="wrap">
+    <div class="ch-head"><p class="mono ch-k" data-r>Validate</p><h2 data-split class="ch-h">A usability test for the North Star</h2><p class="ch-lede" data-r>After the spec was released, I tested the released design against the BMW-like solution. The goal was usability feedback for our global North Star, and evidence to keep in my back pocket. With the rejection interaction already in the spec, this is where I let the data decide.</p></div>
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How the study ran</span><span class="more-h">Scope, options, prototypes</span></summary><div class="more-b"><p>It ran as part of a feature validation study that covered discovery, engagement and usage. This section covers one task: following and ignoring limit changes. Option A was my popup design. Option B was the BMW-like minimal cue, also used by our Intelligent Speed Limiter in another market. The UX research team built both from my prototypes, and each participant drove both in a balanced order.</p></div></details>
+  </div>
+</section>
 
-    <h3 class="sub-h3 gap" data-r>Rejection HMI: popup or minimal cue</h3>
-    <p class="sub-lede" data-r>Rejection was in scope. How to show it was open, so I prototyped both.</p>
+<section id="options" data-group="validate">
+  <div class="wrap">
+    <h2 class="sub-h" data-r>Rejection HMI: popup or minimal cue</h2>
+    <p class="sub-lede" data-r>Two ways to show the same rejection: the released popup, and a minimal cue like BMW's. I prototyped both, and each participant drove both.</p>
     <div class="cols-2">
       <div class="card concept" data-r>
-        <span class="mono">Option A · popup, my spec</span>
+        <span class="mono">Option A · popup, released</span>
 <button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View Option A full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button>
         <ul class="list"><li>A message on every limit change: what changed and which button undoes it</li><li>A telltale next to the set speed shows the feature state</li><li>All controls on the steering wheel</li></ul>
       </div>
@@ -1896,15 +1961,8 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     </div>
     <div class="stance">
       <div class="st st-sure" data-r><span class="mono">Where I pushed</span><h3>A way to reject a wrong limit</h3><p>I chose the evidence, the scenario and the forum: owner feedback, the Detroit commute, and the global UX design review.</p></div>
-      <div class="st st-open" data-r><span class="mono">Where I let data decide</span><h3>Popup or minimal cue</h3><p>With the rejection interaction in scope, the spec went ahead with Option A, because it fits the existing popup framework. How to show it stayed open for usability testing.</p></div>
+      <div class="st st-open" data-r><span class="mono">Where I let data decide</span><h3>Popup or minimal cue</h3><p>Option A shipped because it fits the existing popup framework. For the North Star, I tested it against the BMW-like design and let the results set the direction.</p></div>
     </div>
-  </div>
-</section>
-<!-- 4 · VALIDATE -->
-<section id="validate" data-group="validate" class="ch-open">
-  <div class="wrap">
-    <div class="ch-head"><p class="mono ch-k" data-r>Validate</p><h2 data-split class="ch-h">Usability test: popup vs minimal cue</h2><p class="ch-lede" data-r>The spec was already final. I found an opportunity to test the finalized design against the BMW-like solution: evidence to keep in my back pocket and, more importantly, usability feedback for our global North Star. With the rejection interaction already in scope, this is where I let the data decide.</p></div>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">How the study ran</span><span class="more-h">Scope, options, prototypes</span></summary><div class="more-b"><p>It ran as part of a feature validation study that covered discovery, engagement and usage. This section covers one task: following and ignoring limit changes. Option A was my popup design. Option B was the BMW-like minimal cue, also used by our Intelligent Speed Limiter in another market. The UX research team built both from my prototypes, and each participant drove both in a balanced order.</p></div></details>
   </div>
 </section>
 
@@ -1932,49 +1990,11 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
   </div>
 </section>
 
-<section id="released" data-group="validate">
-  <div class="wrap">
-    <h2 class="sub-h" data-r>Released before the study results</h2>
-    <p class="sub-lede" data-r>The study ran after this release was finalized, too late for framework changes. The released design is the popup design tested as Option A.</p>
-    <figure class="flowfull" data-r><img src="assets/icc/released-lf.webp" alt="The released engagement and disengagement logic for Manual mode: about 25 cluster states connected by button presses, timeouts and limit changes, blurred so the details can't be read" loading="lazy" decoding="async" width="1200" height="524"></figure>
-    <p class="fine" data-r>Released logic and flow, Manual mode. Blurred on purpose.</p>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">What changed in the spec, and why</span><span class="more-h">Three decisions</span></summary><div class="more-b">
-      <div class="chg">
-        <div class="chg-row chg-head"><span>What we knew</span><span></span><span>What's in the spec</span></div>
-        <div class="chg-row"><p>Product leaned toward Auto only, like competitors. Owner feedback on competitors was extremely negative.</p><span class="arrow" aria-hidden="true">→</span><p class="to"><b>Manual is the factory default.</b> Drivers accept each new limit, or keep their speed.</p></div>
-        <div class="chg-row"><p>Some drivers do want the car to adapt by itself.</p><span class="arrow" aria-hidden="true">→</span><p class="to"><b>Auto is a choice.</b> RES within five seconds returns to the previous set speed.</p></div>
-        <div class="chg-row"><p>No competitor told drivers how to accept a limit or go back.</p><span class="arrow" aria-hidden="true">→</span><p class="to"><b>A message on each change.</b> It says what changed and which button undoes it.</p></div>
-      </div></div></details>
-  </div>
-</section>
-
 <section id="regulation" data-group="validate">
   <div class="wrap">
     <h2 class="sub-h" data-r>DCAS (UN R171): driver confirmation and rejection</h2>
     <blockquote class="reg-hero" data-r><p>The driver may confirm or reject any change in the maximum speed, and a speed change caused by a new limit must stay under the driver's control.</p><cite>DCAS, <a href="https://eur-lex.europa.eu/eli/reg/2024/2689/oj" target="_blank" rel="noopener">UN Regulation No. 171</a>, paraphrased</cite></blockquote>
     <p class="sub-lede" data-r>None of the competitors offered this when I proposed it. I proposed it before DCAS was published, based on owner feedback and my work with homologation experts on rules like GSR.</p>
-  </div>
-</section>
-
-<section id="road" data-group="validate">
-  <div class="wrap">
-    <h2 class="sub-h" data-r>On the road: the commute, with one press back</h2>
-    <p class="sub-lede" data-r>The same Detroit scenario as the journey map, with the released design in Auto mode. Switch between the two to compare.</p>
-        <div class="sim2" data-r>
-      <div class="sim2-road" id="s2Road" aria-label="Freeway traffic at 70 mph passes a 55 mph sign. In Auto mode, one car brakes and the cars behind it have to brake too." role="img">
-        <div class="edge" style="top:72px"></div><div class="lane" id="s2Lane" style="top:152px"></div><div class="edge" style="top:232px"></div>
-        <div class="s-sign" id="s2Sign">55</div>
-      </div>
-      <div class="controls" style="margin-top:14px">
-        <div class="seg" role="group" aria-label="Scenario"><button aria-pressed="true" data-s2="auto">No way to reject</button><button aria-pressed="false" data-s2="manual">One press back</button></div>
-        <button id="s2Play">Replay</button>
-      </div>
-      <div class="legend2"><span><i style="background:#e9edf0;box-shadow:0 0 0 2px #7EDB5A"></i>Car with Intelligent Cruise in Auto mode</span><span><i style="background:#F26B5B"></i>Brakes hard, and is angry</span><span><i style="background:#F2A65A"></i>Has to brake too</span></div>
-      <div class="sim2-out">
-        <div class="card act" id="s2cA"><span class="mono">No way to reject</span><p>The car brakes to 55 while traffic stays at 70, and the drivers behind brake too.</p></div>
-        <div class="card dim" id="s2cM"><span class="mono">One press back</span><p>The cluster says to press RES. One press, and the car returns to 70 with traffic.</p></div>
-      </div>
-    </div>
   </div>
 </section>
 <!-- 5 · WHAT'S NEXT -->
@@ -1990,7 +2010,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <h2 class="sub-h" data-r>Today vs North Star</h2>
     <div class="ns-stack">
       <figure class="ns-cl" data-r><figcaption><span class="mono">Today, Auto mode</span>Entering an 80 zone: the message uses the popup area, beside the driver assistance view.</figcaption><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="Option A on the cluster: entering an 80 zone, the set speed changes to 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="1772" height="636" loading="lazy" decoding="async"></figure>
-      <figure class="ns-cl ns-cl--star" data-r><figcaption><span class="mono">North Star, Auto mode</span>RES to recall 70 sits under the speed limit sign, with a green triangle to the set speed. The popup area stays free.</figcaption><img class="hmi-img" src="assets/icc/hmi-north-star.webp" alt="North Star on the cluster: the set speed of 80 with a green triangle from the outlined speed limit sign, the telltale, and RES to recall 70 under the sign. No popup" width="1772" height="636" loading="lazy" decoding="async"></figure>
+      <figure class="ns-cl ns-cl--star" data-r><figcaption><span class="mono">North Star, Auto mode</span>RES to recall 70 sits under the speed limit sign, with a green triangle to the set speed. The popup area stays free.</figcaption><img class="hmi-img" src="assets/icc/hmi-north-star.webp?v=24" alt="North Star on the cluster, entering an 80 zone: the set speed of 80 in green with a green triangle from the outlined speed limit sign, the telltale, and RES to recall 70 under the sign. No popup" width="2094" height="751" loading="lazy" decoding="async"></figure>
     </div>
     <p class="fine" data-r>Cluster renders from my HMI proposals. Direction, not final graphics.</p>
   </div>
@@ -2446,6 +2466,7 @@ window.initExtras=function(){
   /* option images: open the full-resolution render */
   document.querySelectorAll('.zoom-img').forEach(function(btn){ btn.addEventListener('click', function(){
     var ov=document.createElement('div'); ov.className='img-over'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label', btn.getAttribute('aria-label').replace('View ',''));
+    if(btn.hasAttribute('data-zoom-light')) ov.classList.add('is-light');
     var im=document.createElement('img'); im.src=btn.dataset.zoomSrc; im.alt=(btn.querySelector('img')||{}).alt||''; ov.appendChild(im);
     var x=document.createElement('button'); x.type='button'; x.className='jm-x'; x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Close';
     document.body.appendChild(ov); document.body.appendChild(x); document.body.classList.add('jm-open');
