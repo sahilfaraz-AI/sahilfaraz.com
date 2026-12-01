@@ -1552,12 +1552,30 @@ svg text::selection,svg tspan::selection{fill:#13140E}
 .flow-snip img{display:block;width:100%;height:auto}
 .zoom-img .tt-img{margin:0}
 .tt-pair .zoom-img,.hero-fig .zoom-img{margin:0}
+/* V27: steering wheel controls in the basics; the locked logic and flow */
+.swc-fig{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:20px;align-items:center;margin:8px 0 28px}
+.swc-fig img{display:block;width:100%;height:auto;background:#fff;border-radius:12px;padding:12px}
+.swc-fig figcaption{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:52ch}
+.lf-lock{position:relative;max-width:900px;margin:14px 0 8px;border-radius:12px;overflow:hidden;background:#fff}
+.lf-lock-img img{display:block;width:100%;height:auto}
+.lf-lock-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));display:grid;gap:12px;padding:20px;border-radius:12px;background:rgba(13,14,9,.92);border:1px solid var(--line);color:var(--ink)}
+.lf-lock-panel>.ic{width:24px;height:24px;color:var(--lime)}
+.lf-lock-panel p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.lf-lock-panel b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.lf-lock-row{display:flex;gap:8px}
+.lf-lock-row input{flex:1;min-width:0;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#1A1B14;color:var(--ink);font:400 15px/1 var(--f-sans)}
+.lf-lock-row input:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+.lf-lock-err{min-height:1.4em;font-size:13px!important;color:#F2C94C!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lf-lock.is-open .zoom-img{margin:0}
+@media (max-width:640px){.swc-fig{grid-template-columns:1fr}.swc-fig img{max-width:260px}.lf-lock-panel{position:static;transform:none;width:auto;border-radius:0}}
+.lf-lock{--c-line:rgba(244,243,232,.22);--c-bg:#1A1B14;--c-ink:#F4F3E8;--c-ink3:#A3A296}
 
 </style>
 <script src="assets/analytics.js" defer></script>
 <script>if(/[?&]draft\b/.test(location.search))document.documentElement.classList.add("draft")</script>
 <link rel="stylesheet" href="assets/copdemo.css?v=24">
-<script src="assets/copdemo.js?v=24" defer></script><script src="assets/resmodel.js?v=26" defer></script>
+<link rel="stylesheet" href="assets/clustersim.css?v=27"><script src="assets/clustersim.js?v=27" defer></script>
 </head>
 <body class="has-toc">
 <div class="arrive" id="arrive" aria-hidden="true"><b id="arriveL"></b></div>
@@ -1598,7 +1616,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <div>
       <p class="mono" data-r>ADAS HMI · Stellantis · In development</p>
       <h1 data-split>Intelligent Cruise Control</h1>
-      <p class="lede" data-r>I was asked to design Intelligent Cruise Control to match a competitor. I found an edge case nobody had planned for: when the detected speed limit is wrong, drivers have no quick way to undo the speed change. I built the case with user evidence and got stakeholders to adopt my design.</p>
+      <p class="lede" data-r>As the first global HMI lead for Intelligent Cruise Control, I was briefed to match a competitor on a late program. I saw a risk to customer satisfaction, feature adoption and regulatory readiness: when the detected limit is wrong, drivers had no quick way back. With customer evidence, I got the program to add a one-press way back, on hardware we already had.</p>
       <figure class="hero-fig" data-r><button type="button" class="zoom-img" data-zoom-src="assets/icc/hmi-proposed.webp" aria-label="View the cluster render full size"><img class="hmi-img" src="assets/icc/hmi-proposed.webp" alt="The proposed design on the cluster: entering an 80 km/h zone, the set speed is 80 in green with the telltale, and the popup reads: To resume previous set speed, press RES" width="2117" height="743" decoding="async"><span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-fullscreen"/></svg><span class="zh-t">View full size</span></span></button><figcaption>The design I proposed, entering an 80&nbsp;km/h zone in Auto mode.</figcaption></figure>
       <dl class="meta" data-r>
         <div><dt>My role</dt><dd>Global Feature Lead and owner of the spec, with two supporting designers in Europe</dd></div>
@@ -1650,23 +1668,21 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 <section id="cruise" data-group="basics">
   <div class="wrap">
     <h2 class="sub-h" data-r>Adaptive Cruise and Intelligent Cruise Control</h2>
+    <figure class="swc-fig" data-r><img src="assets/icc/swc.webp" alt="Steering wheel cruise controls: following distance buttons on the left, SET plus and SET minus, ACC in the middle, CANC and RES" width="1585" height="1101" loading="lazy" decoding="async"><figcaption>The cruise controls on the steering wheel. ACC switches cruise on, SET&nbsp;+ and SET&nbsp;− set the speed, RES resumes, CANC cancels, and the buttons on the left set the following distance.</figcaption></figure>
     <div class="cc-cols">
       <div data-r><span class="mono">Today</span><h3>Adaptive Cruise Control (ACC)</h3>
         <dl class="ctx-list cc-list"><div><dt>SET + / −</dt><dd>Sets the cruise speed, in steps.</dd></div><div><dt>RES</dt><dd>The resume button. Brings back the last set speed.</dd></div><div><dt>CANC</dt><dd>Cancels cruise. So does the brake.</dd></div><div><dt>Gap</dt><dd>Keeps a distance to the car ahead.</dd></div></dl></div>
       <div data-r><span class="mono ch-k">This project</span><h3>Intelligent Cruise Control</h3>
         <dl class="ctx-list cc-list"><div><dt>Detection</dt><dd>Traffic Sign Assist reads the limit from the camera and map data.</dd></div><div><dt>Manual mode</dt><dd>A new limit is a proposal. RES accepts it.</dd></div><div><dt>Auto mode</dt><dd>The set speed changes to each new limit by itself.</dd></div><div><dt>Default</dt><dd>Manual, so drivers stay in control.</dd></div></dl></div>
     </div>
-    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Why Intelligent Cruise Control was requested</span><span class="more-h">Today's Adaptive Cruise journey, and the two side by side</span></summary><div class="more-b">
+    <h3 class="sub-h3 gap" data-r>Same road, three limit changes</h3>
+    <p class="sub-lede" data-r>Both start the same way: cruise on, then engaged at 70. After that, Adaptive Cruise holds the speed you set, and Intelligent Cruise Control in Auto mode follows each new limit.</p>
+    <div data-clustersim="intro" data-r></div>
+    <p class="fine" data-r>Model on my cluster render. Illustration of the logic, not production graphics.</p>
+    <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Why Intelligent Cruise Control was requested</span><span class="more-h">Today's Adaptive Cruise journey</span></summary><div class="more-b">
       <p class="sub-lede">I plotted the Adaptive Cruise journey early in the project to see where drivers struggle. At every limit change, they press SET&nbsp;+ or SET&nbsp;−, the set speed buttons on the steering wheel, until the speed matches.</p>
       <figure class="jm acc-fig"><svg class="jm-svg acc-svg" viewBox="0 0 1500 628" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="accT accD"><title id="accT">Today’s Adaptive Cruise journey, plotted before Intelligent Cruise</title><desc id="accD">Eight stages from starting the drive to following the limit. Each limit change means pressing SET plus or SET minus by hand. The driver is unhappy when the limit goes up and when following the limit takes many presses, and ends by turning cruise control off.</desc><rect x="0" y="0" width="110" height="56" rx="6" fill="#25261E"/><text x="55.0" y="34.0" class="jm-e" text-anchor="middle">Stages</text><rect x="123.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="123.0" y="52" width="166.5" height="4" rx="2" fill="#7EDB5A"/><text x="206.2" y="33.0" class="jm-ph" text-anchor="middle">Start the drive</text><rect x="295.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="295.5" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="378.8" y="33.0" class="jm-ph" text-anchor="middle">Turn on ACC</text><rect x="468.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="468.0" y="52" width="166.5" height="4" rx="2" fill="#7EDB5A"/><text x="551.2" y="33.0" class="jm-ph" text-anchor="middle">Cruise in the zone</text><rect x="640.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="640.5" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="723.8" y="33.0" class="jm-ph" text-anchor="middle">Limit drops</text><rect x="813.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="813.0" y="52" width="166.5" height="4" rx="2" fill="#F26B5B"/><text x="896.2" y="33.0" class="jm-ph" text-anchor="middle">Limit goes up</text><rect x="985.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="985.5" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="1068.8" y="33.0" class="jm-ph" text-anchor="middle">Traffic is faster</text><rect x="1158.0" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="1158.0" y="52" width="166.5" height="4" rx="2" fill="#F2C14E"/><text x="1241.2" y="33.0" class="jm-ph" text-anchor="middle">Resets ACC</text><rect x="1330.5" y="0" width="166.5" height="56" rx="6" fill="#1F2016"/><rect x="1330.5" y="52" width="166.5" height="4" rx="2" fill="#F26B5B"/><text x="1413.8" y="33.0" class="jm-ph" text-anchor="middle">Follows the limit</text><line x1="120" y1="116" x2="1500" y2="116" stroke="rgba(244,243,232,.08)" stroke-dasharray="3 6"/><text x="0.0" y="121.0" class="jm-s" text-anchor="start">Happy</text><line x1="120" y1="181" x2="1500" y2="181" stroke="rgba(244,243,232,.08)" stroke-dasharray="3 6"/><text x="0.0" y="186.0" class="jm-s" text-anchor="start">Neutral</text><line x1="120" y1="246" x2="1500" y2="246" stroke="rgba(244,243,232,.08)" stroke-dasharray="3 6"/><text x="0.0" y="251.0" class="jm-s" text-anchor="start">Unhappy</text><path class="jm-line" d="M206.2 116.0 C263.8 137.7 321.2 181.0 378.8 181.0 C436.2 181.0 493.8 116.0 551.2 116.0 C608.8 116.0 666.2 159.3 723.8 181.0 C781.2 202.7 838.8 246.0 896.2 246.0 C953.8 246.0 1011.2 181.0 1068.8 181.0 C1126.2 181.0 1183.8 181.0 1241.2 181.0 C1298.8 181.0 1356.2 224.3 1413.8 246.0" fill="none" stroke="#EBFC72" stroke-width="3" stroke-linecap="round"/><circle cx="206.2" cy="116" r="19" fill="#7EDB5A"/><svg x="193.2" y="103.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 15C10 16 11 16.5 12 16.5C13 16.5 14 16 15 15"/></svg><circle cx="378.8" cy="181" r="19" fill="#F2C14E"/><svg x="365.8" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="551.2" cy="116" r="19" fill="#7EDB5A"/><svg x="538.2" y="103.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 15C10 16 11 16.5 12 16.5C13 16.5 14 16 15 15"/></svg><circle cx="723.8" cy="181" r="19" fill="#F2C14E"/><svg x="710.8" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="896.2" cy="246" r="19" fill="#F26B5B"/><svg x="883.2" y="233.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 17C10 16 11 15.5 12 15.5C13 15.5 14 16 15 17"/></svg><circle cx="1068.8" cy="181" r="19" fill="#F2C14E"/><svg x="1055.8" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="1241.2" cy="181" r="19" fill="#F2C14E"/><svg x="1228.2" y="168.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 16L15 16"/></svg><circle cx="1413.8" cy="246" r="19" fill="#F26B5B"/><svg x="1400.8" y="233.0" width="26" height="26" viewBox="0 0 24 24" color="#13140E" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2C17.5228 2 22 6.4772 22 12ZM9 10L9 11M15 10L15 11M9 17C10 16 11 15.5 12 15.5C13 15.5 14 16 15 17"/></svg><rect x="0" y="284" width="1500" height="92" rx="8" fill="#17180F"/><text x="16.0" y="335.0" class="jm-e" text-anchor="start">Doing</text><rect x="0" y="384" width="1500" height="92" rx="8" fill="#17180F"/><text x="16.0" y="435.0" class="jm-e" text-anchor="start">Thinking</text><rect x="0" y="484" width="1500" height="92" rx="8" fill="rgba(242,107,91,.09)"/><text x="16.0" y="535.0" class="jm-e" text-anchor="start">Pain points</text><text x="206.2" y="321.0" class="jm-b" text-anchor="middle">Starts the car</text><text x="206.2" y="341.0" class="jm-b" text-anchor="middle">and drives off</text><text x="206.2" y="421.0" class="jm-q" text-anchor="middle">“Let’s get home quickly</text><text x="206.2" y="441.0" class="jm-q" text-anchor="middle">but comfortably.”</text><text x="206.2" y="531.0" class="jm-s" text-anchor="middle">None</text><text x="378.8" y="321.0" class="jm-b" text-anchor="middle">Presses ACC, sets</text><text x="378.8" y="341.0" class="jm-b" text-anchor="middle">speed with SET + / −</text><text x="378.8" y="421.0" class="jm-q" text-anchor="middle">“Okay, let me match</text><text x="378.8" y="441.0" class="jm-q" text-anchor="middle">the traffic speed.”</text><text x="378.8" y="521.0" class="jm-b" text-anchor="middle">Button presses</text><text x="378.8" y="541.0" class="jm-b" text-anchor="middle">while driving</text><text x="551.2" y="321.0" class="jm-b" text-anchor="middle">Drives with</text><text x="551.2" y="341.0" class="jm-b" text-anchor="middle">ACC on</text><text x="551.2" y="421.0" class="jm-q" text-anchor="middle">“It’s working fine,</text><text x="551.2" y="441.0" class="jm-q" text-anchor="middle">holding speed.”</text><text x="551.2" y="531.0" class="jm-s" text-anchor="middle">None</text><text x="723.8" y="321.0" class="jm-b" text-anchor="middle">Taps SET − until</text><text x="723.8" y="341.0" class="jm-b" text-anchor="middle">it matches</text><text x="723.8" y="421.0" class="jm-q" text-anchor="middle">“I should slow down.</text><text x="723.8" y="441.0" class="jm-q" text-anchor="middle">Don’t want a ticket.”</text><text x="723.8" y="521.0" class="jm-b" text-anchor="middle">Manual speed</text><text x="723.8" y="541.0" class="jm-b" text-anchor="middle">changes</text><text x="896.2" y="321.0" class="jm-b" text-anchor="middle">Taps SET + many</text><text x="896.2" y="341.0" class="jm-b" text-anchor="middle">times to speed up</text><text x="896.2" y="421.0" class="jm-q" text-anchor="middle">“Why can’t it just</text><text x="896.2" y="441.0" class="jm-q" text-anchor="middle">adapt to the limit?”</text><text x="896.2" y="521.0" class="jm-bad" text-anchor="middle">Repetitive effort,</text><text x="896.2" y="541.0" class="jm-bad" text-anchor="middle">lost trust</text><text x="1068.8" y="321.0" class="jm-b" text-anchor="middle">Presses the gas</text><text x="1068.8" y="341.0" class="jm-b" text-anchor="middle">to keep up</text><text x="1068.8" y="421.0" class="jm-q" text-anchor="middle">“This zone says 100,</text><text x="1068.8" y="441.0" class="jm-q" text-anchor="middle">everyone’s doing 120.”</text><text x="1068.8" y="521.0" class="jm-b" text-anchor="middle">Legal limit doesn’t</text><text x="1068.8" y="541.0" class="jm-b" text-anchor="middle">match traffic</text><text x="1241.2" y="321.0" class="jm-b" text-anchor="middle">Taps SET to cruise</text><text x="1241.2" y="341.0" class="jm-b" text-anchor="middle">at current speed</text><text x="1241.2" y="421.0" class="jm-q" text-anchor="middle">“The point of ACC was</text><text x="1241.2" y="441.0" class="jm-q" text-anchor="middle">not using the pedal.”</text><text x="1241.2" y="521.0" class="jm-b" text-anchor="middle">Updating the set</text><text x="1241.2" y="541.0" class="jm-b" text-anchor="middle">speed again</text><text x="1413.8" y="321.0" class="jm-b" text-anchor="middle">SET + / − again,</text><text x="1413.8" y="341.0" class="jm-b" text-anchor="middle">then turns ACC off</text><text x="1413.8" y="421.0" class="jm-q" text-anchor="middle">“So many presses to</text><text x="1413.8" y="441.0" class="jm-q" text-anchor="middle">follow the limit.”</text><text x="1413.8" y="521.0" class="jm-bad" text-anchor="middle">No one-press way</text><text x="1413.8" y="541.0" class="jm-bad" text-anchor="middle">to follow the limit</text><text x="1500.0" y="606.0" class="jm-f" text-anchor="end">Plotted early in the project to understand today’s Adaptive Cruise journey. Thoughts are paraphrased.</text></svg></figure>
-      <p class="acc-need">The need behind Intelligent Cruise Control: a set speed that follows the limit, without the button presses.</p>
-    <h3 class="sub-h3 gap">Adaptive Cruise and Auto mode, side by side</h3>
-    <p class="sub-lede">Adaptive Cruise holds the speed you set. Intelligent Cruise Control in Auto mode changes the set speed to each new limit. Here is the same 80&nbsp;km/h zone with both, entering from 70.</p>
-    <div class="cop-pair">
-      <div data-copdemo="off"></div>
-      <div data-copdemo="auto"></div>
-      <div class="cop-pair-bar"><p>Illustration, not production graphics. While the Auto mode message is up, press RES, the resume button, to return to 70.</p><button type="button" data-cop-replay>Replay both</button></div>
-    </div></div></details>
+      <p class="acc-need">The need behind Intelligent Cruise Control: a set speed that follows the limit, without the button presses.</p></div></details>
   </div>
 </section>
 <!-- 1 · THE PROBLEM SPACE -->
@@ -1803,21 +1819,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
   <div class="wrap">
     <h2 class="sub-h" data-r>To-be journey: one press back</h2>
     <p class="sub-lede" data-r>My proposal, on the same Detroit commute as the journey map. Switch between the briefed design and one press back to compare.</p>
-        <div class="sim2" data-r>
-      <div class="sim2-road" id="s2Road" aria-label="Freeway traffic at 70 mph passes a 55 mph sign. In Auto mode, one car brakes and the cars behind it have to brake too." role="img">
-        <div class="edge" style="top:72px"></div><div class="lane" id="s2Lane" style="top:152px"></div><div class="edge" style="top:232px"></div>
-        <div class="s-sign" id="s2Sign">55</div>
-      </div>
-      <div class="controls" style="margin-top:14px">
-        <div class="seg" role="group" aria-label="Scenario"><button aria-pressed="true" data-s2="auto">No way to reject</button><button aria-pressed="false" data-s2="manual">One press back</button></div>
-        <button id="s2Play">Replay</button>
-      </div>
-      <div class="legend2"><span><i style="background:#e9edf0;box-shadow:0 0 0 2px #7EDB5A"></i>Car with Intelligent Cruise in Auto mode</span><span><i style="background:#F26B5B"></i>Brakes hard, and is angry</span><span><i style="background:#F2A65A"></i>Has to brake too</span></div>
-      <div class="sim2-out">
-        <div class="card act" id="s2cA"><span class="mono">No way to reject</span><p>The car brakes to 55 while traffic stays at 70, and the drivers behind brake too.</p></div>
-        <div class="card dim" id="s2cM"><span class="mono">One press back</span><p>The cluster says to press RES. One press, and the car returns to 70 with traffic.</p></div>
-      </div>
-    </div>
+    <div data-clustersim="tobe" data-r></div>
   </div>
 </section>
 <!-- 3 · ALIGNMENT -->
@@ -1898,13 +1900,21 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
     <p class="fine" data-r>Cluster renders from my HMI proposal. The white and Manual mode states are edited from the same render.</p>
 
     <h3 class="sub-h3 gap" data-r>The logic and flow document</h3>
-    <p class="sub-lede" data-r>Every state the cluster can be in, and every button press, timeout and limit change between them. This snippet covers Manual mode.</p>
-    <figure class="flow-snip" data-r><img src="assets/icc/released-lf.webp" alt="A snippet of the logic and flow for Manual mode: about 25 cluster states connected by button presses, timeouts and limit changes" loading="lazy" decoding="async" width="1200" height="524"></figure>
+    <p class="sub-lede" data-r>Every state the cluster can be in, and every button press, timeout and limit change between them. This one covers Auto mode, and it's the real document, so it's locked.</p>
+    <figure class="lf-lock" data-r data-locked="assets/icc/lf-auto.bin" data-salt="k556iBKDR7bWyBGOfxddFg==" data-iv="BlW3IOJsWQRyxa1g" data-type="image/webp">
+      <div class="lf-lock-img"><img src="assets/icc/lf-auto-blur.webp" alt="The Auto mode logic and flow, blurred until it is unlocked" width="1200" height="711" loading="lazy" decoding="async"></div>
+      <form class="lf-lock-panel">
+        <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
+        <p><b>Locked: Auto mode logic and flow</b>Enter the password to unlock it, or ask me for it.</p>
+        <div class="lf-lock-row"><label class="vh" for="lf-pw">Password</label><input id="lf-pw" type="password" autocomplete="off" placeholder="Password"><button type="submit" class="cop-btn">Unlock</button></div>
+        <p class="lf-lock-err" aria-live="polite"></p>
+      </form>
+    </figure>
 
-    <h3 class="sub-h3 gap" data-r>Auto mode, from cruise off to a new limit</h3>
-    <p class="sub-lede" data-r>ACC puts cruise in standby with a set speed of --, and SET engages at the current speed. In Auto mode, the set speed then follows a new limit, and a message shows for five seconds. RES within that time returns to the previous set speed.</p>
-    <div data-resmodel data-r></div>
-    <p class="fine" data-r>Model on my cluster render, following the logic and flow. Press Play for the happy path, or use ACC, SET and RES yourself.</p>
+    <h3 class="sub-h3 gap" data-r>Try it: Auto mode on the steering wheel</h3>
+    <p class="sub-lede" data-r>The model follows the logic and flow above. ACC puts cruise in standby, RES engages at the limit, and SET engages at your current speed. As limits change, the set speed follows them, and RES within five seconds goes back.</p>
+    <div data-clustersim="swc" data-r></div>
+    <p class="fine" data-r>Model on my cluster render. Play the happy path, or press the steering wheel controls yourself.</p>
     <details class="more"><summary><span class="more-i" aria-hidden="true"></span><span class="more-t">Auto mode task flow</span><span class="more-h">Happy path and timeout</span></summary><div class="more-b">    <div class="flow">
       <svg viewBox="0 0 1000 300" role="img" aria-labelledby="tfT"><title id="tfT">Task flow: a new limit changes the set speed, and RES within five seconds returns to the previous set speed</title>
         <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="rgba(244,243,232,.5)"/></marker></defs>
@@ -1968,7 +1978,7 @@ setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();
 <section id="options" data-group="validate">
   <div class="wrap">
     <h2 class="sub-h" data-r>Rejection HMI: popup or minimal cue</h2>
-    <p class="sub-lede" data-r>Two ways to show the same rejection: the released popup, and a minimal cue like BMW's. I prototyped both, and each participant drove both.</p>
+    <p class="sub-lede" data-r>Two ways to show the same rejection: the released popup, and a minimal cue like BMW's. I prototyped both, and each participant drove both. Option B builds on our Intelligent Speed Limiter. The two designers supporting me in Europe helped me understand their solutions in their markets, and were part of every decision and review.</p>
     <div class="cols-2">
       <div class="card concept" data-r>
         <span class="mono">Option A · popup, released</span>
@@ -2498,7 +2508,7 @@ window.initExtras=function(){
   }); });
 
   /* option images: open the full-resolution render */
-  document.querySelectorAll('.zoom-img').forEach(function(btn){ btn.addEventListener('click', function(){
+  document.addEventListener('click', function(ev){ var btn=ev.target.closest('.zoom-img'); if(!btn) return;
     var ov=document.createElement('div'); ov.className='img-over'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label', btn.getAttribute('aria-label').replace('View ',''));
     if(btn.hasAttribute('data-zoom-light')) ov.classList.add('is-light');
     var im=document.createElement('img'); im.src=btn.dataset.zoomSrc; im.alt=(btn.querySelector('img')||{}).alt||''; ov.appendChild(im);
@@ -2509,7 +2519,7 @@ window.initExtras=function(){
     function esc(e){ if(e.key==='Escape') close(); }
     x.addEventListener('click',close); ov.addEventListener('click',close); addEventListener('keydown',esc);
     T('option_full_size',{label:btn.getAttribute('aria-label')});
-  }); });
+  });
 
   /* full-size views live in history: back closes the view and keeps your place */
   var zoomHist=false;
